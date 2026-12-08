@@ -72,7 +72,7 @@ HTML_DEFAULT_TEMPLATE = """
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PII TRANSFORM Audit Report</title>
+    <title>PII Transformation Audit Report</title>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -224,7 +224,7 @@ HTML_DEFAULT_TEMPLATE = """
 </head>
 <body>
     <div class="header">
-        <h1>PII TRANSFORM Audit Report</h1>
+        <h1>PII Transformation Audit Report</h1>
         <p>{{ job_name }} - {{ timestamp }}</p>
     </div>
 
@@ -252,7 +252,7 @@ HTML_DEFAULT_TEMPLATE = """
         <div class="summary-stats">
             <div class="stat-item">
                 <div class="stat-value">{{ transform_rate }}%</div>
-                <div class="stat-label">TRANSFORM Rate</div>
+                <div class="stat-label">Transformation Rate</div>
             </div>
             <div class="stat-item">
                 <div class="stat-value">{{ unique_types }}</div>
@@ -320,7 +320,7 @@ HTML_SUMMARY_TEMPLATE = """
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PII TRANSFORM Summary</title>
+    <title>PII Transformation Summary</title>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -364,7 +364,7 @@ HTML_SUMMARY_TEMPLATE = """
 </head>
 <body>
     <div class="header">
-        <h1>PII TRANSFORM Summary</h1>
+        <h1>PII Transformation Summary</h1>
         <p>{{ job_name }} - {{ timestamp }}</p>
     </div>
 
@@ -388,7 +388,7 @@ HTML_SUMMARY_TEMPLATE = """
 
 # Markdown Templates
 MARKDOWN_DEFAULT_TEMPLATE = """
-# PII TRANSFORM Audit Report
+# PII Transformation Audit Report
 
 **Job:** {{ job_name }}
 **Generated:** {{ timestamp }}
@@ -411,8 +411,8 @@ MARKDOWN_DEFAULT_TEMPLATE = """
 - **Type Coverage:** {{ type_coverage }}%
 - **Confidence-Weighted Coverage:** {{ confidence_weighted_coverage }}%
 
-### TRANSFORM Performance
-- **TRANSFORM Rate:** {{ transform_rate }}%
+### Transformation Performance
+- **Transformation Rate:** {{ transform_rate }}%
 - **Transformation Success Rate:** {{ transformation_success_rate }}%
 - **Policy Compliance Rate:** {{ policy_compliance }}%
 
@@ -455,7 +455,7 @@ MARKDOWN_DEFAULT_TEMPLATE = """
 MARKDOWN_DETAILED_TEMPLATE = MARKDOWN_DEFAULT_TEMPLATE  # Same as default for now
 
 MARKDOWN_SUMMARY_TEMPLATE = """
-# PII TRANSFORM Summary
+# PII Transformation Summary
 
 **Job:** {{ job_name }}
 **Generated:** {{ timestamp }}
@@ -475,7 +475,7 @@ MARKDOWN_SUMMARY_TEMPLATE = """
 {% elif risk_level == "MEDIUM" %}
 ⚡ **Medium residual risk.** Consider additional review of unprocessed findings.
 {% else %}
-✅ **Low residual risk.** TRANSFORM appears successful.
+✅ **Low residual risk.** Transformation appears successful.
 {% endif %}
 
 ---

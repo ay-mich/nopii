@@ -201,11 +201,11 @@ class CoverageCalculator:
         self, original_df, transform_df
     ) -> Dict[str, float]:
         """
-        Calculate data quality metrics after transform.
+        Calculate data quality metrics after transformation.
 
         Args:
-            original_df: Original dataframe
-            transform_df: TRANSFORM dataframe
+            original_df: Original DataFrame
+            transform_df: Transformed DataFrame
 
         Returns:
             Dictionary with data quality metrics
