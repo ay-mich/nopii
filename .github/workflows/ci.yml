@@ -7,7 +7,9 @@ on:
       - "src/**"
       - "tests/**"
       - "pyproject.toml"
+      - "requirements*.txt"
       - "uv.lock"
+      - "README.md"
       - "Makefile"
       - ".github/workflows/ci.yml"
   pull_request:
@@ -16,7 +18,9 @@ on:
       - "src/**"
       - "tests/**"
       - "pyproject.toml"
+      - "requirements*.txt"
       - "uv.lock"
+      - "README.md"
       - "Makefile"
       - ".github/workflows/ci.yml"
 
@@ -36,16 +40,16 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install uv
-          uv sync --extra dev --extra pandas
+          uv sync --locked --extra dev --extra pandas
       - name: Lint (ruff)
         run: |
-          uv run ruff check src/ tests/
+          uv run --no-sync ruff check src/ tests/
       - name: Type check (mypy)
         run: |
-          uv run mypy src
+          uv run --no-sync mypy src
       - name: Tests
         run: |
-          uv run pytest -q --cov=src --cov-report=xml
+          uv run --no-sync pytest -q --cov=src --cov-report=xml
       - name: Build package
         run: |
           uv build

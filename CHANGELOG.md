@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Refresh locked development and optional reporting dependencies and require WeasyPrint 70 or newer in the `report-html` extra.
+
 ### Fixed
 
 - Fix `nopii policy test` `ImportError` (`TRANSFORM` -> `Transform`) and unescape literal `\n` sequences across CLI output.
