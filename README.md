@@ -2,33 +2,34 @@
 
 [![PyPI version](https://badge.fury.io/py/nopii.svg)](https://badge.fury.io/py/nopii)
 [![Python versions](https://img.shields.io/pypi/pyversions/nopii.svg)](https://pypi.org/project/nopii/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![CI](https://github.com/ay-mich/nopii/actions/workflows/ci.yml/badge.svg)](https://github.com/ay-mich/nopii/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
 A Python package for detecting, transforming, and auditing Personally Identifiable Information (PII) in your data. Supports multiple data sources including CSV, JSON, Parquet, and pandas DataFrames with policy-driven configuration.
 
-👉 Examples: [examples](./examples)
+👉 [Examples](./examples) · [API Documentation](https://ay-mich.github.io/nopii/nopii.html)
 
 ## Features
 
 ### 🔍 **PII Detection**
 
-- **Built-in Detectors**: Identifies email addresses, phone numbers, credit cards, SSNs, IP addresses, names, addresses, and dates of birth
-- **Confidence Scoring**: Each detection includes a confidence score (0-100%) with configurable thresholds to balance precision and recall
-- **Custom Pattern Support**: Create your own detectors using regex patterns or implement the BaseDetector interface for complex logic
+- **Built-in Detectors**: Identifies email addresses, phone numbers, credit cards, SSNs, IP addresses, URLs, names, addresses, dates of birth, and driver's licenses
+- **Confidence Scoring**: Each detection includes a confidence score (0.0–1.0) with configurable thresholds to balance precision and recall
+- **Custom Pattern Support**: Create your own detectors using regex patterns or implement the `BaseDetector` interface for complex logic
 - **Multi-language Support**: Localized detection patterns for different regions and formats (US phone numbers, international emails, etc.)
 
 ### 🛡️ **Transformation Strategies**
 
 - **Masking**: Replace characters with asterisks or custom symbols while preserving format (e.g., `john@example.com` → `****@example.com`)
-- **Redacting**: Replace entire PII values with placeholder text (e.g., `john@example.com` → `[REDACTED]`)
+- **Redacting**: Replace entire PII values with placeholder text (e.g., `john@example.com` → `[transformed]` or a custom `[REDACTED]` placeholder)
 - **Hashing**: One-way cryptographic transformation using SHA-256 or other algorithms, with optional salt for security
-- **Tokenization**: Replace with reversible tokens for data analysis while maintaining referential integrity across datasetsü
+- **Tokenization**: Replace with reversible tokens for data analysis while maintaining referential integrity across datasets
 - **Nullification**: Replace with null/empty values for complete data removal
 
 ### 📊 **Data Processing**
 
 - **Pandas DataFrames**: Process tabular data with vectorized operations for performance, supporting column-wise scanning and transformation
-- **File Formats**: Direct support for CSV, JSON, Parquet, and Excel files with streaming for large datasets¨
+- **File Formats**: Direct support for CSV, JSON, Parquet, and Excel files with streaming for large datasets
 - **Text & Dictionaries**: Scan and transform plain text strings and Python dictionaries for flexible data handling
 - **Memory Efficient**: Streaming processing for large files to avoid loading entire datasets into memory
 
@@ -102,11 +103,7 @@ nopii policy validate my_policy.yaml
 nopii policy create new_policy.yaml --default-action redact
 ```
 
-# Note: the CLI is also available as 'no-pii' (alias)
-
-# nopii scan data.csv --format json
-
-````
+> **Note:** The CLI is also available via the `no-pii` alias (e.g., `no-pii scan data.csv --format json`).
 
 Exit codes:
 
@@ -152,11 +149,11 @@ scan_result = scanner.scan_dataframe(df, dataset_name="contacts")
 # Transform DataFrame, get cleaned data + comprehensive audit report
 df_transformed, audit_report = transformer.transform_dataframe(df, dataset_name="contacts")
 print(f"Coverage: {audit_report.coverage_score:.1%}, Risk: {audit_report.residual_risk}")
-````
+```
 
 #### High-Level Client (Quick Operations)
 
-Use NoPIIClient for simple, one-line operations with sensible defaults:
+Use `NoPIIClient` for simple, one-line operations with sensible defaults:
 
 ```python
 from nopii.sdk import NoPIIClient
@@ -164,12 +161,12 @@ from nopii.sdk import NoPIIClient
 client = NoPIIClient()
 
 # Scan text
-findings = client.scanner.scan_text("Contact john@example.com")
+findings = client.scan_text("Contact john@example.com")
 print(f"Found {len(findings)} PII items")
 
 # Transform text
-result = client.transform_text("Contact john@example.com")
-print(result)  # "Contact ****@example.com"
+transformed_text, findings = client.transform_text("Contact john@example.com")
+print(transformed_text)  # "Contact ****@example.com"
 ```
 
 ### DataFrame Processing
@@ -181,8 +178,6 @@ from nopii.core.transform import Transform
 from nopii.policy.loader import create_default_policy
 
 policy = create_default_policy()
-df = pd.read_csv("data.csv")
-
 scanner = Scanner(policy)
 transformer = Transform(policy)
 
@@ -193,8 +188,8 @@ transformed_df, audit = transformer.transform_dataframe(df, dataset_name="custom
 
 # Review results
 print(f"Processed {len(df)} rows, coverage: {audit.coverage_score:.1%}")
-print(f"PII types found: {[f.pii_type for f in scan_result.findings]}")
-print(f"Columns affected: {len(audit.column_reports)}")
+print(f"PII types found: {[f.type for f in scan_result.findings]}")
+print(f"Columns affected: {audit.summary_stats['affected_columns']}")
 ```
 
 ### Performance & Streaming
@@ -252,11 +247,9 @@ Policy rule `options` are validated based on the rule `action`:
 
 Invalid or mismatched types will be reported by `PolicyValidator` as errors when loading/validating a policy.
 
-## Performance
+## Contributing
 
-- Streams large CSV/text files to avoid memory issues
-- Processes multi-GB files efficiently
-- DataFrame operations require pandas (in-memory)
+Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for development setup and guidelines, [CHANGELOG.md](CHANGELOG.md) for release history, and [docs/RELEASING.md](docs/RELEASING.md) for the release process.
 
 ## License
 
