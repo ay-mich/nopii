@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-09
+
 ### Security
 
 - Refresh locked development and optional reporting dependencies and require WeasyPrint 70 or newer in the `report-html` extra.

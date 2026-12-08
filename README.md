@@ -3,7 +3,7 @@
 [![PyPI version](https://img.shields.io/pypi/v/nopii.svg)](https://pypi.org/project/nopii/)
 [![Python versions](https://img.shields.io/pypi/pyversions/nopii.svg)](https://pypi.org/project/nopii/)
 [![CI](https://github.com/ay-mich/nopii/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ay-mich/nopii/actions/workflows/ci.yml)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://github.com/ay-mich/nopii/blob/v0.1.5/LICENSE)
 
 Find and mask sensitive values before you share a CSV, export a report, or hand a dataset to another team. NoPII runs locally as a Python CLI and SDK.
 
@@ -11,13 +11,13 @@ Find and mask sensitive values before you share a CSV, export a report, or hand 
 - **Apply a consistent policy.** Use YAML to choose how matches are masked, redacted, hashed, or otherwise transformed. Run the same policy from the CLI or Python.
 - **Review what changed.** Compare results and generate an audit report. Configure whether that report includes sample values.
 
-![NoPII detects two email addresses in a synthetic CSV and shows confidence and position](docs/demo/scan.png)
+![NoPII detects two email addresses in a synthetic CSV and shows confidence and position](https://raw.githubusercontent.com/ay-mich/nopii/v0.1.5/docs/demo/scan.png)
 
-[Examples](examples/) · [API reference](https://ay-mich.github.io/nopii/nopii.html) · [Changelog](CHANGELOG.md)
+[Examples](https://github.com/ay-mich/nopii/tree/v0.1.5/examples/) · [API reference](https://ay-mich.github.io/nopii/nopii.html) · [Changelog](https://github.com/ay-mich/nopii/blob/v0.1.5/CHANGELOG.md)
 
 **CLI walkthrough**
 
-![Detect synthetic emails; Mask matches and write an audit; Inspect the masked file; Build an HTML report](docs/demo/terminal-demo.gif)
+![Detect synthetic emails; Mask matches and write an audit; Inspect the masked file; Build an HTML report](https://raw.githubusercontent.com/ay-mich/nopii/v0.1.5/docs/demo/terminal-demo.gif)
 
 ## Try it
 
@@ -82,7 +82,7 @@ nopii policy create new_policy.yaml --default-action redact
 nopii policy validate new_policy.yaml
 ```
 
-![NoPII writes a masked CSV and an audit report, then displays the masked CSV](docs/demo/mask-and-audit.png)
+![NoPII writes a masked CSV and an audit report, then displays the masked CSV](https://raw.githubusercontent.com/ay-mich/nopii/v0.1.5/docs/demo/mask-and-audit.png)
 
 `nopii scan` exits with `0` when there are no findings and `1` when it finds PII or encounters a scan error. Check the error output to distinguish those cases. `no-pii` is an alias for `nopii`.
 
@@ -217,8 +217,8 @@ Invalid or mismatched types will be reported by `PolicyValidator` as errors when
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, [SECURITY.md](SECURITY.md) for private vulnerability reporting, and [docs/RELEASING.md](docs/RELEASING.md) for the release process.
+See [CONTRIBUTING.md](https://github.com/ay-mich/nopii/blob/v0.1.5/CONTRIBUTING.md) for development setup, [SECURITY.md](https://github.com/ay-mich/nopii/blob/v0.1.5/SECURITY.md) for private vulnerability reporting, and [docs/RELEASING.md](https://github.com/ay-mich/nopii/blob/v0.1.5/docs/RELEASING.md) for the release process.
 
 ## License
 
-This project is licensed under the Apache License, Version 2.0 - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the Apache License, Version 2.0 - see the [LICENSE](https://github.com/ay-mich/nopii/blob/v0.1.5/LICENSE) file for details.
