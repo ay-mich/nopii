@@ -5,9 +5,15 @@
 [![CI](https://github.com/ay-mich/nopii/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ay-mich/nopii/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-NoPII is a Python CLI and SDK for detecting and transforming personally identifiable information (PII). Scan files and DataFrames locally, apply YAML policies to mask or redact matches, and generate audit reports.
+Find and mask sensitive values before you share a CSV, export a report, or hand a dataset to another team. NoPII runs locally as a Python CLI and SDK.
 
-[Examples](examples/) · [API reference](https://ay-mich.github.io/nopii/nopii.html) · [Changelog](CHANGELOG.md)
+- **Inspect what was detected.** Find emails, phone numbers, and other identifiers with confidence scores and locations.
+- **Apply a consistent policy.** Use YAML to choose how matches are masked, redacted, hashed, or otherwise transformed. Run the same policy from the CLI or Python.
+- **Review what changed.** Compare results and generate an audit report. Configure whether that report includes sample values.
+
+![NoPII detects two email addresses in a synthetic CSV and shows confidence and position](docs/demo/scan.png)
+
+[Watch the CLI walkthrough](https://raw.githubusercontent.com/ay-mich/nopii/main/docs/demo/terminal-demo.mp4) · [Examples](examples/) · [API reference](https://ay-mich.github.io/nopii/nopii.html) · [Changelog](CHANGELOG.md)
 
 ## Try it
 
@@ -24,42 +30,12 @@ text, findings = NoPIIClient().transform_text("Contact alice@example.com.")
 print(text)  # Contact *****@example.com.
 ```
 
-## Features
+## What you can build with it
 
-### 🔍 **PII Detection**
-
-- **Built-in Detectors**: Identifies email addresses, phone numbers, credit cards, SSNs, IP addresses, URLs, names, addresses, dates of birth, and driver's licenses
-- **Confidence Scoring**: Each detection includes a confidence score (0.0–1.0) with configurable thresholds to balance precision and recall
-- **Custom Pattern Support**: Create your own detectors using regex patterns or implement the `BaseDetector` interface for complex logic
-
-### 🛡️ **Transformation Strategies**
-
-- **Masking**: Replace characters with asterisks or custom symbols while preserving format (e.g., `john@example.com` → `****@example.com`)
-- **Redacting**: Replace entire PII values with placeholder text (e.g., `john@example.com` → `[transformed]` or a custom `[REDACTED]` placeholder)
-- **Hashing**: One-way cryptographic transformation using SHA-256 or other algorithms, with optional salt for security
-- **Tokenization**: Replace repeated values with the same token within a transformer instance using an in-memory mapping
-- **Nullification**: Replace with null/empty values for complete data removal
-
-### 📊 **Data Processing**
-
-- **Pandas DataFrames**: Scan and transform tabular data by column
-- **File Formats**: Stream CSV and text scans, or use pandas to load tabular CSV, JSON, Parquet, and Excel files
-- **Text & Dictionaries**: Scan and transform plain text strings and Python dictionaries for flexible data handling
-- **Memory Efficient**: Streaming processing for large files to avoid loading entire datasets into memory
-
-### 📋 **Policy Management**
-
-- **YAML Configuration**: Human-readable policy files defining detection rules, transformation actions, and confidence thresholds
-- **Rule-based System**: Match PII types (email, phone, ssn) to specific actions (mask, redact, hash) with customizable options
-- **Policy Exceptions**: Configure exceptions by dataset
-- **Policy Validation**: Built-in validation ensures policy syntax is correct and transformation options are compatible
-
-### 🔧 **CLI & SDK**
-
-- **Command Line Interface**: Five main commands (scan, transform, report, diff, policy) for file processing and policy management
-- **Python SDK**: High-level NoPIIClient for quick operations and low-level Scanner/Transform classes for fine-grained control
-- **Audit Reporting**: JSON audit trails with HTML/Markdown report generation including coverage metrics and PII type breakdowns
-- **Coverage Scoring**: Review how the policy handled detected findings and inspect the estimated residual risk
+- **File and DataFrame workflows.** Stream CSV and text scans, or use pandas for column-based processing and additional tabular formats.
+- **Custom detection.** Tune confidence thresholds, add regex patterns, or implement the `BaseDetector` interface.
+- **Repeatable transformations.** Validate YAML policies and apply rules or dataset-specific exceptions. Available actions include masking, redaction, hashing, tokenisation, and nullification.
+- **Audit and review.** Inspect JSON audit data, render HTML or Markdown reports, and review how the policy handled detected findings.
 
 ## Optional dependencies
 
@@ -101,6 +77,8 @@ nopii diff data.csv transformed_data.csv
 nopii policy create new_policy.yaml --default-action redact
 nopii policy validate new_policy.yaml
 ```
+
+![NoPII writes a masked CSV and an audit report, then displays the masked CSV](docs/demo/mask-and-audit.png)
 
 `nopii scan` exits with `0` when there are no findings and `1` when it finds PII or encounters a scan error. Check the error output to distinguish those cases. `no-pii` is an alias for `nopii`.
 
