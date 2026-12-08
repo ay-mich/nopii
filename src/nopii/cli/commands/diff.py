@@ -42,13 +42,13 @@ def diff_command(
     summary_only,
 ):
     """
-    Compare original and transform datasets.
+    Compare original and transformed datasets.
 
-    Analyzes the differences between original and transform data files
+    Analyzes the differences between original and transformed data files
     to verify transformation effectiveness and identify any issues.
 
     ORIGINAL_FILE: Path to the original data file
-    TRANSFORM_FILE: Path to the transform data file
+    TRANSFORM_FILE: Path to the transformed data file
     """
     verbose = ctx.obj["verbose"]
 
@@ -59,14 +59,14 @@ def diff_command(
         original_df = load_dataframe(original_file)
 
         if verbose:
-            click.echo(f"Loading transform data from: {transform_file}")
+            click.echo(f"Loading transformed data from: {transform_file}")
         transform_df = load_dataframe(transform_file)
 
         # Basic validation
         if original_df.shape != transform_df.shape:
             click.echo("Warning: Datasets have different shapes", err=True)
             click.echo(
-                f"Original: {original_df.shape}, TRANSFORM: {transform_df.shape}",
+                f"Original: {original_df.shape}, Transformed: {transform_df.shape}",
                 err=True,
             )
 
@@ -77,7 +77,7 @@ def diff_command(
         diff_results = calculate_differences(original_df, transform_df, show_changes)
 
         # Display summary
-        click.echo("\\n=== TRANSFORM Diff Summary ===")
+        click.echo("\n=== Transformation Diff Summary ===")
         click.echo(f"Total Rows: {diff_results['total_rows']}")
         click.echo(f"Total Columns: {diff_results['total_columns']}")
         click.echo(f"Changed Cells: {diff_results['changed_cells']}")
@@ -85,14 +85,14 @@ def diff_command(
 
         # Column-level changes
         if diff_results["column_changes"]:
-            click.echo("\\nChanges by Column:")
+            click.echo("\nChanges by Column:")
             for column, changes in diff_results["column_changes"].items():
                 click.echo(f"  {column}: {changes} changes")
 
         # Show detailed changes if requested and not summary-only
         if not summary_only:
             if show_changes and diff_results["detailed_changes"]:
-                click.echo("\\n=== Detailed Changes ===")
+                click.echo("\n=== Detailed Changes ===")
                 for change in diff_results["detailed_changes"][
                     :20
                 ]:  # Limit to first 20
@@ -109,7 +109,7 @@ def diff_command(
             # Data type preservation check
             type_changes = check_data_type_preservation(original_df, transform_df)
             if type_changes:
-                click.echo("\\n=== Data Type Changes ===")
+                click.echo("\n=== Data Type Changes ===")
                 for column, change in type_changes.items():
                     click.echo(
                         f"  {column}: {change['original']} → {change['transform']}"
@@ -118,11 +118,11 @@ def diff_command(
         # Save results if output specified
         if output:
             save_diff_results(diff_results, output, output_format)
-            click.echo(f"\\nDiff results saved to: {output}")
+            click.echo(f"\nDiff results saved to: {output}")
 
         # Exit with appropriate code
         if diff_results["changed_cells"] == 0:
-            click.echo("\\nNo changes detected", err=True)
+            click.echo("\nNo changes detected", err=True)
             sys.exit(1)
         else:
             sys.exit(0)
@@ -137,7 +137,7 @@ def diff_command(
 
 
 def calculate_differences(original_df, transform_df, include_details=False):
-    """Calculate differences between original and transform dataframes."""
+    """Calculate differences between original and transformed DataFrames."""
     total_cells = original_df.size
     changed_cells = 0
     column_changes = {}
@@ -234,13 +234,13 @@ def save_diff_results(diff_results, output_path, format_type):
             pd.DataFrame(summary_data).to_csv(output_path, index=False)
     else:  # table format
         with open(output_path, "w") as f:
-            f.write("=== TRANSFORM Diff Summary ===\\n")
-            f.write(f"Total Rows: {diff_results['total_rows']}\\n")
-            f.write(f"Total Columns: {diff_results['total_columns']}\\n")
-            f.write(f"Changed Cells: {diff_results['changed_cells']}\\n")
-            f.write(f"Change Rate: {diff_results['change_rate']:.2%}\\n")
+            f.write("=== Transformation Diff Summary ===\n")
+            f.write(f"Total Rows: {diff_results['total_rows']}\n")
+            f.write(f"Total Columns: {diff_results['total_columns']}\n")
+            f.write(f"Changed Cells: {diff_results['changed_cells']}\n")
+            f.write(f"Change Rate: {diff_results['change_rate']:.2%}\n")
 
             if diff_results["column_changes"]:
-                f.write("\\nChanges by Column:\\n")
+                f.write("\nChanges by Column:\n")
                 for column, changes in diff_results["column_changes"].items():
-                    f.write(f"  {column}: {changes} changes\\n")
+                    f.write(f"  {column}: {changes} changes\n")

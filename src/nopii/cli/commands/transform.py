@@ -1,5 +1,5 @@
 """
-Redact command for removing PII from data files.
+Transform command for transforming PII in data files.
 """
 
 import json
@@ -23,9 +23,9 @@ from ..utils import load_dataframe, save_dataframe
     help="Path to save audit report (JSON format)",
 )
 @click.option(
-    "--dataset-name", default="unknown", help="Name of the dataset being transform"
+    "--dataset-name", default="unknown", help="Name of the dataset being transformed"
 )
-@click.option("--job-name", help="Name for this redaction job (for audit trail)")
+@click.option("--job-name", help="Name for this transformation job (for audit trail)")
 @click.option(
     "--dry-run", is_flag=True, help="Perform a dry run without modifying data"
 )
@@ -35,13 +35,13 @@ def transform_command(
     ctx, input_file, output_file, audit_report, dataset_name, job_name, dry_run, backup
 ):
     """
-    No PII from a data file.
+    Transform PII in a data file.
 
     Processes the input file according to the policy configuration and
-    generates a transform version with an audit report.
+    generates a transformed version with an audit report.
 
-    INPUT_FILE: Path to the data file to redact
-    OUTPUT_FILE: Path where transform data will be saved
+    INPUT_FILE: Path to the data file to transform
+    OUTPUT_FILE: Path where transformed data will be saved
     """
     policy = ctx.obj["policy"]
     verbose = ctx.obj["verbose"]
@@ -83,7 +83,7 @@ def transform_command(
         # Save transform data (unless dry run)
         if not dry_run:
             save_dataframe(transform_df, output_file)
-            click.echo(f"TRANSFORM data saved to: {output_file}")
+            click.echo(f"Transformed data saved to: {output_file}")
         else:
             click.echo("Dry run completed - no data was modified")
 
@@ -120,7 +120,7 @@ def transform_command(
             click.echo(f"Audit report saved to: {audit_report}")
 
         # Display summary
-        click.echo("\\n=== TRANSFORM Summary ===")
+        click.echo("\n=== Transformation Summary ===")
         click.echo(f"Coverage Score: {audit_report_obj.coverage_score:.2%}")
         click.echo(f"Residual Risk: {audit_report_obj.residual_risk:.2%}")
 
@@ -130,14 +130,14 @@ def transform_command(
         # Show performance metrics
         if verbose:
             metrics = audit_report_obj.performance_metrics
-            click.echo("\\n=== Performance Metrics ===")
+            click.echo("\n=== Performance Metrics ===")
             click.echo(f"Total Duration: {metrics['total_duration']:.2f}s")
             click.echo(f"Rows/Second: {metrics['rows_per_second']:.0f}")
 
         # Exit with appropriate code based on residual risk
         if audit_report_obj.residual_risk > 0.1:  # 10% threshold
             click.echo(
-                f"\\nWarning: High residual risk ({audit_report_obj.residual_risk:.2%})",
+                f"\nWarning: High residual risk ({audit_report_obj.residual_risk:.2%})",
                 err=True,
             )
             sys.exit(1)
@@ -145,7 +145,7 @@ def transform_command(
             sys.exit(0)
 
     except Exception as e:
-        click.echo(f"Error during redaction: {e}", err=True)
+        click.echo(f"Error during transformation: {e}", err=True)
         if verbose:
             import traceback
 

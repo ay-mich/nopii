@@ -134,5 +134,7 @@ def test_save_diff_results_json_and_table(tmp_path: Path):
     out_txt = tmp_path / "diff.txt"
     save_diff_results(diff, out_txt, "table")
     txt = out_txt.read_text(encoding="utf-8")
-    assert "TRANSFORM Diff Summary" in txt
+    assert "Transformation Diff Summary" in txt
+    assert "\\n" not in txt
+    assert "\n" in txt
     assert "Changed Cells: 1" in txt

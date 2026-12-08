@@ -104,7 +104,7 @@ def report_command(ctx, audit_file, output, output_format, template, include_sam
         click.echo(f"Report generated: {output}")
 
         # Display summary
-        click.echo("\\n=== Report Summary ===")
+        click.echo("\n=== Report Summary ===")
         click.echo(f"Job: {audit_data.get('job_name', 'Unknown')}")
         click.echo(f"Timestamp: {audit_data.get('timestamp', 'Unknown')}")
         click.echo(f"Coverage Score: {audit_data.get('coverage_score', 0):.2%}")
@@ -118,7 +118,7 @@ def report_command(ctx, audit_file, output, output_format, template, include_sam
         click.echo(f"Total PII Instances: {total_findings}")
 
         if findings_by_type:
-            click.echo("\\nPII Types Found:")
+            click.echo("\nPII Types Found:")
             for pii_type, findings in findings_by_type.items():
                 count = len(findings) if isinstance(findings, list) else findings
                 click.echo(f"  {pii_type}: {count}")

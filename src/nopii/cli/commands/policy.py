@@ -176,7 +176,7 @@ def inspect_policy(ctx, policy_file, output_format):
             click.echo(f"Description: {policy.description or 'None'}")
             click.echo(f"Default Action: {policy.default_action}")
 
-            click.echo(f"\\n=== Rules ({len(policy.rules)}) ===")
+            click.echo(f"\n=== Rules ({len(policy.rules)}) ===")
             for i, rule in enumerate(policy.rules, 1):
                 click.echo(f"{i}. Rule {i}")
                 if rule.match:
@@ -238,10 +238,10 @@ def test_policy(ctx, policy_file, test_data, pii_type):
 
         # Test the policy
         from ...core.scanner import Scanner
-        from ...core.transform import TRANSFORM
+        from ...core.transform import Transform
 
         scanner = Scanner(policy)
-        transform = TRANSFORM(policy)
+        transform = Transform(policy)
 
         # Scan the test data
         findings = scanner.scan_text(test_data)
@@ -267,12 +267,12 @@ def test_policy(ctx, policy_file, test_data, pii_type):
         # Test transformation
         transform_text, transform_findings = transform.transform_text(test_data)
 
-        click.echo("\\n=== TRANSFORM Results ===")
+        click.echo("\n=== Transformation Results ===")
         click.echo(f"Original: {test_data}")
-        click.echo(f"TRANSFORM: {transform_text}")
+        click.echo(f"Transformed: {transform_text}")
 
         if transform_findings:
-            click.echo("\\nTransformations applied:")
+            click.echo("\nTransformations applied:")
             for finding in transform_findings:
                 if finding.action_taken:
                     click.echo(f"  {finding.type}: {finding.action_taken}")

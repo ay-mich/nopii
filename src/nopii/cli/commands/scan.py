@@ -184,10 +184,10 @@ def scan_command(
 
         # Exit with appropriate code
         if filtered_findings:
-            click.echo(f"\\nFound {len(filtered_findings)} PII instances", err=True)
+            click.echo(f"\nFound {len(filtered_findings)} PII instances", err=True)
             sys.exit(1)
         else:
-            click.echo("\\nNo PII detected")
+            click.echo("\nNo PII detected")
             sys.exit(0)
 
     except Exception as e:
