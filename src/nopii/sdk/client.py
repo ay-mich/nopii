@@ -168,15 +168,15 @@ class NoPIIClient:
         dry_run: bool = False,
     ) -> tuple[Any, AuditReport]:
         """
-        No PII from a pandas DataFrame.
+        Transform PII in a pandas DataFrame.
 
         Args:
             df: DataFrame to transform
             dataset_name: Optional name for the dataset
-            dry_run: If True, don't modify data but show what would be transform
+            dry_run: If True, don't modify data but show what would be transformed
 
         Returns:
-            Tuple of (transform_dataframe, audit_report)
+            Tuple of (transformed_dataframe, audit_report)
         """
         return self.transform.transform_dataframe(df, dataset_name, dry_run)
 
@@ -207,12 +207,12 @@ class NoPIIClient:
         backup: bool = True,
     ) -> AuditReport:
         """
-        No PII from a file.
+        Transform PII in a file.
 
         Args:
             input_path: Path to input file
             output_path: Path to output file (defaults to input_path)
-            dry_run: If True, don't modify file but show what would be transform
+            dry_run: If True, don't modify file but show what would be transformed
             backup: If True, create backup of original file
 
         Returns:
@@ -325,14 +325,14 @@ class NoPIIClient:
         self, data: Union[pd.DataFrame, str], dry_run: bool = False
     ) -> Union[pd.DataFrame, str]:
         """
-        Perform quick transformation and return the transform data.
+        Perform quick transformation and return the transformed data.
 
         Args:
             data: Data to transform (DataFrame or text)
-            dry_run: If True, don't modify data but show what would be transform
+            dry_run: If True, don't modify data but show what would be transformed
 
         Returns:
-            TRANSFORM data
+            Transformed data
         """
         if pd is not None and isinstance(data, pd.DataFrame):
             transform_df, _ = self.transform_dataframe(data, dry_run=dry_run)

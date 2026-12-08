@@ -46,7 +46,7 @@ class Transform:
         job_name: Optional[str] = None,
     ) -> tuple[Any, AuditReport]:
         """
-        No PII in a pandas DataFrame.
+        Transform PII in a pandas DataFrame.
 
         Args:
             df: DataFrame to transform
@@ -55,7 +55,7 @@ class Transform:
             job_name: Name for the audit report
 
         Returns:
-            Tuple of (transform_dataframe, audit_report)
+            Tuple of (transformed_dataframe, audit_report)
         """
         start_time = time.time()
 
@@ -274,14 +274,14 @@ class Transform:
         self, text: str, dry_run: bool = False
     ) -> tuple[str, List[Finding]]:
         """
-        No PII in a text string.
+        Transform PII in a text string.
 
         Args:
             text: Text to transform
             dry_run: If True, only detect without modifying
 
         Returns:
-            Tuple of (transform_text, findings)
+            Tuple of (transformed_text, findings)
         """
         findings = self.scanner.scan_text(text)
 
@@ -315,14 +315,14 @@ class Transform:
         self, data: Dict[str, Any], dry_run: bool = False
     ) -> tuple[Dict[str, Any], List[Finding]]:
         """
-        No PII in a dictionary.
+        Transform PII in a dictionary.
 
         Args:
             data: Dictionary to transform
             dry_run: If True, only detect without modifying
 
         Returns:
-            Tuple of (transform_dict, findings)
+            Tuple of (transformed_dict, findings)
         """
         findings = self.scanner.scan_dict(data)
 
@@ -357,7 +357,7 @@ class Transform:
         job_name: Optional[str] = None,
         dry_run: bool = False,
     ) -> tuple[str, AuditReport]:
-        """Redact text and produce an AuditReport."""
+        """Transform text and produce an AuditReport."""
         start_time = time.time()
         scan_result = self.scanner.scan_text_result(text, dataset_name)
 

@@ -407,7 +407,7 @@ class TransformationResult:
         success: Whether the transformation was successful
         error_message: Error message if transformation failed
         metadata: Additional metadata about the transformation
-        transform_data: For batch operations, the transform dataset
+        transform_data: For batch operations, the transformed dataset
         audit_report: Associated audit report for the transformation
     """
 

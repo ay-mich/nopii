@@ -1,5 +1,5 @@
 """
-SDK wrapper for the TRANSFORM class.
+SDK wrapper for the Transform class.
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ class SDKTransform:
         Initialize the SDK transform.
 
         Args:
-            transform: Core TRANSFORM instance
+            transform: Core Transform instance
         """
         self._transform = transform or Transform(create_default_policy())
 
@@ -40,15 +40,15 @@ class SDKTransform:
         dry_run: bool = False,
     ) -> Tuple[pd.DataFrame, AuditReport]:
         """
-        No PII from a pandas DataFrame.
+        Transform PII in a pandas DataFrame.
 
         Args:
             df: DataFrame to transform
             dataset_name: Optional name for the dataset
-            dry_run: If True, don't modify data but show what would be transform
+            dry_run: If True, don't modify data but show what would be transformed
 
         Returns:
-            Tuple of (transform_dataframe, audit_report)
+            Tuple of (transformed_dataframe, audit_report)
         """
         return self._transform.transform_dataframe(
             df, dataset_name or "dataframe", dry_run=dry_run
@@ -58,14 +58,14 @@ class SDKTransform:
         self, text: str, dry_run: bool = False
     ) -> Tuple[str, List[Dict[str, Any]]]:
         """
-        No PII from text.
+        Transform PII in text.
 
         Args:
             text: Text to transform
-            dry_run: If True, don't modify text but show what would be transform
+            dry_run: If True, don't modify text but show what would be transformed
 
         Returns:
-            Tuple of (transform_text, findings_list)
+            Tuple of (transformed_text, findings_list)
         """
         transform_text, findings = self._transform.transform_text(text, dry_run=dry_run)
 
@@ -96,12 +96,12 @@ class SDKTransform:
         backup: bool = True,
     ) -> AuditReport:
         """
-        No PII from a file.
+        Transform PII in a file.
 
         Args:
             input_path: Path to input file
             output_path: Path to output file (defaults to input_path)
-            dry_run: If True, don't modify file but show what would be transform
+            dry_run: If True, don't modify file but show what would be transformed
             backup: If True, create backup of original file
 
         Returns:
@@ -191,14 +191,14 @@ class SDKTransform:
         self, data: Dict[str, Any], dry_run: bool = False
     ) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
         """
-        No PII from a dictionary.
+        Transform PII in a dictionary.
 
         Args:
             data: Dictionary to transform
-            dry_run: If True, don't modify data but show what would be transform
+            dry_run: If True, don't modify data but show what would be transformed
 
         Returns:
-            Tuple of (transform_dictionary, findings_list)
+            Tuple of (transformed_dictionary, findings_list)
         """
         transform_dict, findings = self._transform.transform_dict(data, dry_run=dry_run)
 
@@ -384,4 +384,4 @@ class SDKTransform:
 
     def __repr__(self) -> str:
         """String representation of the SDK transform."""
-        return f"SDKTRANSFORM(transformers={len(self._transform.transform_registry.list_transformers())})"
+        return f"SDKTransform(transformers={len(self._transform.transform_registry.list_transformers())})"

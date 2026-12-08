@@ -75,5 +75,5 @@ class RedactTransformer(BaseTransformer):
             )
 
     def is_reversible(self) -> bool:
-        """TRANSFORM is not reversible."""
+        """Redaction is not reversible."""
         return False
