@@ -1,13 +1,28 @@
 # NoPII
 
-[![PyPI version](https://badge.fury.io/py/nopii.svg)](https://badge.fury.io/py/nopii)
+[![PyPI version](https://img.shields.io/pypi/v/nopii.svg)](https://pypi.org/project/nopii/)
 [![Python versions](https://img.shields.io/pypi/pyversions/nopii.svg)](https://pypi.org/project/nopii/)
-[![CI](https://github.com/ay-mich/nopii/actions/workflows/ci.yml/badge.svg)](https://github.com/ay-mich/nopii/actions/workflows/ci.yml)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+[![CI](https://github.com/ay-mich/nopii/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ay-mich/nopii/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-A Python package for detecting, transforming, and auditing Personally Identifiable Information (PII) in your data. Supports multiple data sources including CSV, JSON, Parquet, and pandas DataFrames with policy-driven configuration.
+NoPII is a Python CLI and SDK for detecting and transforming personally identifiable information (PII). Scan files and DataFrames locally, apply YAML policies to mask or redact matches, and generate audit reports.
 
-👉 [Examples](./examples) · [API Documentation](https://ay-mich.github.io/nopii/nopii.html)
+[Examples](examples/) · [API reference](https://ay-mich.github.io/nopii/nopii.html) · [Changelog](CHANGELOG.md)
+
+## Try it
+
+Install with Python 3.12 or newer.
+
+```bash
+pip install nopii
+```
+
+```python
+from nopii import NoPIIClient
+
+text, findings = NoPIIClient().transform_text("Contact alice@example.com.")
+print(text)  # Contact *****@example.com.
+```
 
 ## Features
 
@@ -16,20 +31,19 @@ A Python package for detecting, transforming, and auditing Personally Identifiab
 - **Built-in Detectors**: Identifies email addresses, phone numbers, credit cards, SSNs, IP addresses, URLs, names, addresses, dates of birth, and driver's licenses
 - **Confidence Scoring**: Each detection includes a confidence score (0.0–1.0) with configurable thresholds to balance precision and recall
 - **Custom Pattern Support**: Create your own detectors using regex patterns or implement the `BaseDetector` interface for complex logic
-- **Multi-language Support**: Localized detection patterns for different regions and formats (US phone numbers, international emails, etc.)
 
 ### 🛡️ **Transformation Strategies**
 
 - **Masking**: Replace characters with asterisks or custom symbols while preserving format (e.g., `john@example.com` → `****@example.com`)
 - **Redacting**: Replace entire PII values with placeholder text (e.g., `john@example.com` → `[transformed]` or a custom `[REDACTED]` placeholder)
 - **Hashing**: One-way cryptographic transformation using SHA-256 or other algorithms, with optional salt for security
-- **Tokenization**: Replace with reversible tokens for data analysis while maintaining referential integrity across datasets
+- **Tokenization**: Replace repeated values with the same token within a transformer instance using an in-memory mapping
 - **Nullification**: Replace with null/empty values for complete data removal
 
 ### 📊 **Data Processing**
 
-- **Pandas DataFrames**: Process tabular data with vectorized operations for performance, supporting column-wise scanning and transformation
-- **File Formats**: Direct support for CSV, JSON, Parquet, and Excel files with streaming for large datasets
+- **Pandas DataFrames**: Scan and transform tabular data by column
+- **File Formats**: Stream CSV and text scans, or use pandas to load tabular CSV, JSON, Parquet, and Excel files
 - **Text & Dictionaries**: Scan and transform plain text strings and Python dictionaries for flexible data handling
 - **Memory Efficient**: Streaming processing for large files to avoid loading entire datasets into memory
 
@@ -37,7 +51,7 @@ A Python package for detecting, transforming, and auditing Personally Identifiab
 
 - **YAML Configuration**: Human-readable policy files defining detection rules, transformation actions, and confidence thresholds
 - **Rule-based System**: Match PII types (email, phone, ssn) to specific actions (mask, redact, hash) with customizable options
-- **Exception Handling**: Define patterns to skip (e.g., company email domains, test data) with regex-based exclusions
+- **Policy Exceptions**: Configure exceptions by dataset
 - **Policy Validation**: Built-in validation ensures policy syntax is correct and transformation options are compatible
 
 ### 🔧 **CLI & SDK**
@@ -45,71 +59,54 @@ A Python package for detecting, transforming, and auditing Personally Identifiab
 - **Command Line Interface**: Five main commands (scan, transform, report, diff, policy) for file processing and policy management
 - **Python SDK**: High-level NoPIIClient for quick operations and low-level Scanner/Transform classes for fine-grained control
 - **Audit Reporting**: JSON audit trails with HTML/Markdown report generation including coverage metrics and PII type breakdowns
-- **Coverage Scoring**: Quantitative metrics showing percentage of data scanned and residual risk assessment
+- **Coverage Scoring**: Review how the policy handled detected findings and inspect the estimated residual risk
 
-## Installation
+## Optional dependencies
 
-```bash
-pip install nopii
-```
-
-The base installation includes core PII detection and transformation capabilities for text files, JSON, and basic CSV processing.
-
-### Optional Dependencies
-
-Install optional extras for extended functionality:
+The base package handles text and CSV scans. Install the pandas extra for DataFrames, CLI file transformations, and other tabular formats.
 
 ```bash
-# Pandas support for DataFrame operations and advanced tabular file formats
-# Enables: Excel files, Parquet, advanced CSV operations, column-wise processing
+# DataFrames and tabular file operations
 pip install "nopii[pandas]"
 
-# HTML reporting with styled templates and interactive elements
-# Enables: Rich HTML reports, charts, detailed PII breakdowns, export options
+# Optional reporting dependencies, including Plotly
 pip install "nopii[report-html]"
-
-# Install all optional dependencies
-pip install "nopii[pandas,report-html]"
 ```
+
+Parquet and modern Excel files require compatible pandas engines such as `pyarrow` and `openpyxl`.
 
 ## Quick Start
 
 ### CLI Usage
 
-The CLI provides five main commands for different PII processing workflows:
+The commands below use a synthetic CSV. Install `nopii[pandas]` for `transform` and `diff`.
 
 ```bash
+printf 'email\nalice@example.com\n' > data.csv
+
 # Scan: Detect PII without modifying data
 # Outputs findings with confidence scores and locations
 nopii scan data.csv --format json --output scan_results.json
 
-# Transform: Remove or mask PII from files
-# Creates cleaned data + audit trail of what was changed
+# Transform: Apply the default policy and write an audit report
 nopii transform data.csv transformed_data.csv --audit-report audit.json
 
-# Report: Generate human-readable reports from audit data
-# Convert JSON audit logs into HTML/Markdown with charts and summaries
+# Report: Render audit metrics and finding counts as HTML
 nopii report audit.json --format html --output report.html
 
-# Diff: Compare original vs transformed files
-# Shows exactly what PII was detected and how it was changed
-nopii diff original.csv transformed.csv
+# Diff: Compare the original and transformed files
+nopii diff data.csv transformed_data.csv
 
-# Policy: Manage detection and transformation rules
-# Validate YAML policies or create new ones
-nopii policy validate my_policy.yaml
-
-# Create a new policy file
+# Create and validate a policy
 nopii policy create new_policy.yaml --default-action redact
+nopii policy validate new_policy.yaml
 ```
 
-> **Note:** The CLI is also available via the `no-pii` alias (e.g., `no-pii scan data.csv --format json`).
+`nopii scan` exits with `0` when there are no findings and `1` when it finds PII or encounters a scan error. Check the error output to distinguish those cases. `no-pii` is an alias for `nopii`.
 
-Exit codes:
+### Handling scan and audit output
 
-- `0` when no PII is detected
-- `1` when PII is found
-- Non‑zero on errors
+Scan tables and diffs can show original values. Use `nopii scan --format json` or `--format csv` without `--show-samples` to omit sample values from scan findings. The default transform policy includes original and transformed samples in audit JSON. Set `reporting.store_samples: 0` in your policy to omit those samples and use `nopii --policy policy.yaml transform ...` to apply it. Review generated files before sharing them.
 
 ### Python SDK / Core
 
@@ -194,28 +191,18 @@ print(f"Columns affected: {audit.summary_stats['affected_columns']}")
 
 ### Performance & Streaming
 
-NoPII is designed for efficient processing of large datasets:
-
-**Memory-Efficient Streaming:**
-
-- CLI and SDK automatically stream `.csv` and `.txt/.md` files to avoid loading entire files into memory
-- Processes files line-by-line or in configurable chunks (default: 1000 rows)
-- Suitable for multi-GB files on standard hardware
-
-**In-Memory Operations:**
-
-- JSON/Parquet files and DataFrame operations require pandas and load data into memory
-- Recommended for files under 1GB or when you need full DataFrame functionality
-- For very large JSON, consider line-delimited JSON (JSONL) and chunked processing.
-- Coverage metrics for streaming scans are computed without a full DataFrame, using policy rules and detected items.
+The CLI and SDK stream `.csv`, `.txt`, and `.md` scans row by row or line by line. Findings accumulate in memory. JSON and Parquet scans and the CLI `transform` command load tabular data into memory with pandas.
 
 ## Policy Configuration (YAML)
 
 ```yaml
 name: my_policy
+version: "1"
 default_action: mask
 thresholds:
   min_confidence: 0.7
+reporting:
+  store_samples: 0
 rules:
   - match: email
     action: mask
@@ -242,14 +229,13 @@ Policy rule `options` are validated based on the rule `action`:
   - `algorithm`: one of `md5`, `sha1`, `sha256`, `sha512`
   - `max_length`: integer
 - tokenize
-  - `deterministic`: boolean
   - `token_length`: integer
 
 Invalid or mismatched types will be reported by `PolicyValidator` as errors when loading/validating a policy.
 
 ## Contributing
 
-Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for development setup and guidelines, [CHANGELOG.md](CHANGELOG.md) for release history, and [docs/RELEASING.md](docs/RELEASING.md) for the release process.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, [SECURITY.md](SECURITY.md) for private vulnerability reporting, and [docs/RELEASING.md](docs/RELEASING.md) for the release process.
 
 ## License
 

@@ -23,22 +23,18 @@ It’s written for maintainers and is safe to share publicly.
 
 ## One-time setup (per index)
 
-Set up a Trusted Publisher for both TestPyPI and PyPI.
+Add a [GitHub Trusted Publisher](https://docs.pypi.org/trusted-publishers/adding-a-publisher/) to the `nopii` project on each index.
 
-1. Create the project on TestPyPI and PyPI if not already present.
-2. In TestPyPI: Project → Settings → Publishing → Add a Publisher → GitHub
-   - Owner: your GitHub username/org
-   - Repository: `ay-mich/nopii`
-   - Workflow: `.github/workflows/publish.yml` (or “Any workflow”)
-   - Environment: leave default (unless you use environments; see below)
-   - Save
-3. Repeat the same in PyPI.
-4. In GitHub repo settings (optional but recommended):
-   - Environments → create `pypi-release` and add “Required reviewers” to gate real PyPI publishes.
+| Field             | TestPyPI      | PyPI           |
+| ----------------- | ------------- | -------------- |
+| Owner             | `ay-mich`     | `ay-mich`      |
+| Repository        | `nopii`       | `nopii`        |
+| Workflow filename | `publish.yml` | `publish.yml`  |
+| Environment       | Leave blank   | `pypi-release` |
 
 ## CI behavior (publish.yml)
 
-- Trigger: pushing a tag matching `v*` runs the workflow.
+- Pushing a tag matching `v*` runs the workflow. Manual workflow dispatch also attempts to publish to both indexes.
 - Jobs:
   - `build`: checks out code, runs `uv build`, uploads `dist/*` as an artifact.
   - `publish-testpypi`: downloads artifact and publishes to TestPyPI using OIDC.
@@ -71,10 +67,10 @@ Use RCs to test the pipeline without publishing to PyPI.
 git switch main
 git pull
 
-# Bump version to e.g. 0.1.1-rc.1 in pyproject.toml and src/nopii/__init__.py
+# Bump version to e.g. 0.1.1rc1 in pyproject.toml and src/nopii/__init__.py
 git commit -am "release: v0.1.1-rc.1"
-git tag v0.1.1-rc.1
-git push origin main --follow-tags
+git tag -a v0.1.1-rc.1 -m "NoPII v0.1.1-rc.1"
+git push --atomic origin main refs/tags/v0.1.1-rc.1
 ```
 
 What happens:
@@ -100,8 +96,8 @@ git pull
 
 # Bump version to e.g. 0.1.1 in pyproject.toml and src/nopii/__init__.py
 git commit -am "release: v0.1.1"
-git tag v0.1.1
-git push origin main --follow-tags
+git tag -a v0.1.1 -m "NoPII v0.1.1"
+git push --atomic origin main refs/tags/v0.1.1
 ```
 
 What happens:
@@ -163,6 +159,6 @@ uv publish
 
 1. Update CHANGELOG and bump version in `pyproject.toml` and `src/nopii/__init__.py`.
 2. Commit: `release: vX.Y.Z`.
-3. Tag and push: `git tag vX.Y.Z && git push origin main --follow-tags`.
+3. Create an annotated tag and push the branch and that tag together.
 4. Approve the `pypi-release` environment when prompted (stable only).
 5. Verify install, import, and CLI version from PyPI.
