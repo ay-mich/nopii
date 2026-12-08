@@ -16,11 +16,11 @@ To generate and preview documentation locally:
 # Install pdoc
 pip install pdoc
 
-# Generate documentation
-pdoc nopii -o docs
+# Generate documentation (output to gitignored site/ directory)
+pdoc nopii -o site
 
 # Preview locally
-cd docs && python -m http.server 8000
+cd site && python -m http.server 8000
 ```
 
 Then open http://localhost:8000 in your browser.

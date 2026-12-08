@@ -4,7 +4,7 @@ A collection of practical examples demonstrating how to use the NoPII library fo
 
 ## 🚀 Quick Start
 
-1. **Install NoPII**: Run `pip install -e .[pandas,report-html]` from the repository root, then `pip install -r examples/requirements.txt`.
+1. **Install NoPII**: Run `pip install -e ".[pandas,report-html]"` from the repository root, then `pip install -r examples/requirements.txt`.
 2. **Run any example**: Run `python examples/01_getting_started.py` from the repository root.
 3. **Check outputs**: Generated files will be in the `examples/outputs/` directory.
 
@@ -16,7 +16,7 @@ A collection of practical examples demonstrating how to use the NoPII library fo
 ├── 03_advanced_policies.py           # Custom policies and advanced configurations
 ├── 04_reporting_and_analysis.py      # Comprehensive reporting and analysis
 ├── 05_real_world_examples.py         # Production-ready patterns and best practices
-├── 06_compliance_and_governance.py      # Regulatory compliance (GDPR, HIPAA, CCPA)
+├── 06_compliance_and_governance.py   # Regulatory compliance (GDPR, HIPAA, CCPA)
 ├── requirements.txt                  # Dependencies for examples
 ├── README.md                         # This file
 └── outputs/                          # Generated outputs (created when scripts run)
@@ -75,7 +75,7 @@ A collection of practical examples demonstrating how to use the NoPII library fo
 
 ## 🔧 Requirements
 
-- Python 3.8+
+- Python 3.12+
 - NoPII library
 - pandas, sqlite3
 

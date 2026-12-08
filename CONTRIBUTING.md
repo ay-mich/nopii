@@ -6,8 +6,9 @@ Thank you for your interest in contributing to NoPII! This guide will help you g
 
 ### Prerequisites
 
-- Python 3.8 or higher
+- Python 3.12 or higher
 - Git
+- [uv](https://docs.astral.sh/uv/) (recommended) or `pip`
 
 ### Development Setup
 
@@ -20,19 +21,30 @@ Thank you for your interest in contributing to NoPII! This guide will help you g
 
 2. **Create Development Environment**
 
+   Using `uv` (recommended):
+
+   ```bash
+   uv sync --extra dev --extra pandas
+   ```
+
+   Or using `pip`:
+
    ```bash
    # Create virtual environment
    python -m venv venv
    source venv/bin/activate  # On Windows: venv\Scripts\activate
 
    # Install in development mode
-   pip install -e ".[dev]"
+   pip install -e ".[dev,pandas]"
    ```
 
 3. **Verify Setup**
    ```bash
-   # Run tests
-   pytest
+   # Run tests and quality checks
+   make test
+   make lint
+   make type-check
+   make security
    ```
 
 ## How to Contribute
@@ -86,4 +98,4 @@ Add tests for any new functionality in the `tests/` directory.
 
 ## Questions?
 
-Feel free to open an issue for any questions about contributing!
+Feel free to open an issue for any questions about contributing! For maintainers cutting a release, see [docs/RELEASING.md](docs/RELEASING.md).
