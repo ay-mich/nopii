@@ -16,7 +16,7 @@ repos:
       - id: mypy
         additional_dependencies: [types-pyyaml>=6.0.12.20250915]
         args: [--config-file=pyproject.toml]
-        files: ^src/nopii/(core|detectors|transforms)/.*\.py$
+        files: ^src/nopii/.*\.py$
 
   # Bandit - Security linting
   - repo: https://github.com/PyCQA/bandit

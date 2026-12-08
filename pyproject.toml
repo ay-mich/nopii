@@ -26,7 +26,6 @@ dependencies = [
     "jinja2>=3.0.0",
     "rich>=13.0.0",
     "typing-extensions>=4.5.0",
-
 ]
 
 [project.optional-dependencies]
@@ -77,12 +76,7 @@ warn_redundant_casts = true
 warn_no_return = true
 warn_unreachable = true
 strict_equality = true
-# Initial release: non-strict. Tighten incrementally per module.
-files = [
-  "src/nopii/core/**/*.py",
-  "src/nopii/detectors/**/*.py",
-  "src/nopii/transforms/**/*.py",
-]
+files = ["src/nopii"]
 
 [tool.ruff.lint.per-file-ignores]
 "examples/*" = ["E402", "F841", "T201"]
@@ -109,8 +103,6 @@ addopts = [
   "--cov-report=term-missing",
   "--cov-fail-under=40",
 ]
-
-# Coverage settings removed for initial release; can be re-enabled later
 
 [tool.uv.workspace]
 members = [
