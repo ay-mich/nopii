@@ -2,11 +2,16 @@
 Diff command for comparing datasets before and after transformation.
 """
 
+import csv
 import sys
 from pathlib import Path
 
 import click
-import pandas as pd
+
+try:
+    import pandas as pd
+except Exception:  # pragma: no cover
+    pd = None
 
 from ..utils import load_dataframe
 
@@ -211,27 +216,24 @@ def save_diff_results(diff_results, output_path, format_type):
         with open(output_path, "w") as f:
             json.dump(diff_results, f, indent=2, default=str)
     elif format_type == "csv":
-        # Save detailed changes as CSV
-        if diff_results["detailed_changes"]:
-            df = pd.DataFrame(diff_results["detailed_changes"])
-            df.to_csv(output_path, index=False)
-        else:
-            # Save summary as CSV
-            summary_data = {
-                "metric": [
+        # Save detailed changes as CSV using stdlib csv so pandas is optional
+        with open(output_path, "w", newline="", encoding="utf-8") as f:
+            if diff_results["detailed_changes"]:
+                fieldnames = ["row", "column", "original", "transform"]
+                dict_writer = csv.DictWriter(f, fieldnames=fieldnames)
+                dict_writer.writeheader()
+                for row in diff_results["detailed_changes"]:
+                    dict_writer.writerow({key: row.get(key) for key in fieldnames})
+            else:
+                writer = csv.writer(f)
+                writer.writerow(["metric", "value"])
+                for metric in [
                     "total_rows",
                     "total_columns",
                     "changed_cells",
                     "change_rate",
-                ],
-                "value": [
-                    diff_results["total_rows"],
-                    diff_results["total_columns"],
-                    diff_results["changed_cells"],
-                    diff_results["change_rate"],
-                ],
-            }
-            pd.DataFrame(summary_data).to_csv(output_path, index=False)
+                ]:
+                    writer.writerow([metric, diff_results[metric]])
     else:  # table format
         with open(output_path, "w") as f:
             f.write("=== Transformation Diff Summary ===\n")

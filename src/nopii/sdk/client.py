@@ -275,7 +275,7 @@ class NoPIIClient:
         Returns:
             Dictionary with scan summary
         """
-        if isinstance(data, pd.DataFrame):
+        if pd is not None and isinstance(data, pd.DataFrame):
             result = self.scan_dataframe(
                 data, confidence_threshold=confidence_threshold
             )
@@ -334,7 +334,7 @@ class NoPIIClient:
         Returns:
             TRANSFORM data
         """
-        if isinstance(data, pd.DataFrame):
+        if pd is not None and isinstance(data, pd.DataFrame):
             transform_df, _ = self.transform_dataframe(data, dry_run=dry_run)
             return transform_df
         elif isinstance(data, str):

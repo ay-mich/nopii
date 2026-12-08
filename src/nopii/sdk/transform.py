@@ -231,7 +231,7 @@ class SDKTransform:
         Returns:
             List of transformation previews
         """
-        if isinstance(data, pd.DataFrame):
+        if pd is not None and isinstance(data, pd.DataFrame):
             _, audit_report = self.transform_dataframe(data, dry_run=True)
             findings = audit_report.findings[:max_samples]
 
