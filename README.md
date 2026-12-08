@@ -13,7 +13,11 @@ Find and mask sensitive values before you share a CSV, export a report, or hand 
 
 ![NoPII detects two email addresses in a synthetic CSV and shows confidence and position](docs/demo/scan.png)
 
-[Watch the CLI walkthrough](https://raw.githubusercontent.com/ay-mich/nopii/main/docs/demo/terminal-demo.mp4) · [Examples](examples/) · [API reference](https://ay-mich.github.io/nopii/nopii.html) · [Changelog](CHANGELOG.md)
+[Examples](examples/) · [API reference](https://ay-mich.github.io/nopii/nopii.html) · [Changelog](CHANGELOG.md)
+
+**CLI walkthrough**
+
+![Detect synthetic emails; Mask matches and write an audit; Inspect the masked file; Build an HTML report](docs/demo/terminal-demo.gif)
 
 ## Try it
 
