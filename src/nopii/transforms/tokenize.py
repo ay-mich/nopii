@@ -14,7 +14,8 @@ class TokenizeTransformer(BaseTransformer):
         self,
         preserve_format: bool = False,
         token_length: int = 8,
-        token_prefix: str = "TOK",  # nosec B107 - This is a token prefix, not a password
+        # Token prefix, not a password
+        token_prefix: str = "TOK",  # nosec B107
     ):
         super().__init__("tokenize", "Replace PII with reversible tokens")
         self.preserve_format = preserve_format
@@ -88,7 +89,8 @@ class TokenizeTransformer(BaseTransformer):
         import secrets
         import string
 
-        token = ""  # nosec B105 - This is a token accumulator, not a password
+        # Token accumulator, not a password
+        token = ""  # nosec B105
         for char in value:
             if char.isalpha():
                 token += secrets.choice(string.ascii_letters)

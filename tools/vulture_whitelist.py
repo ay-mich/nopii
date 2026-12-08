@@ -65,7 +65,7 @@ _CovCalc.calculate_data_quality_metrics
 
 # SDK public surface
 from nopii.sdk.client import NoPIIClient as _Client
-from nopii.sdk.transform import SDKTRANSFORM as _SDKTRANSFORM
+from nopii.sdk.transform import SDKTransform as _SDKTransform
 from nopii.sdk.policy import SDKPolicy as _SDKPolicy
 from nopii.sdk.scanner import SDKScanner as _SDKScanner
 
@@ -77,10 +77,10 @@ _Client.quick_transform
 _Client.get_policy_info
 _Client.validate_policy
 
-_SDKTRANSFORM.preview_transform
-_SDKTRANSFORM.get_transformer_info
-_SDKTRANSFORM.test_transformer
-_SDKTRANSFORM.calculate_transform_stats
+_SDKTransform.preview_transformation
+_SDKTransform.get_transformer_info
+_SDKTransform.test_transformer
+_SDKTransform.calculate_transform_stats
 
 _SDKPolicy.list_rules
 _SDKPolicy.get_rule

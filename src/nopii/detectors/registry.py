@@ -15,7 +15,7 @@ class DetectorRegistry:
     methods to retrieve detectors by name or type.
     """
 
-    def __init__(self):
+    def __init__(self) -> None:
         """Initialize the detector registry."""
         self._detectors: Dict[str, BaseDetector] = {}
         self._load_default_detectors()

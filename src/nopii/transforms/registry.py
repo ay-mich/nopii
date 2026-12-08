@@ -22,7 +22,7 @@ class TransformRegistry:
     methods to retrieve transformers by name.
     """
 
-    def __init__(self):
+    def __init__(self) -> None:
         """Initialize the transformer registry."""
         # Store any object that provides a .transform(...) method
         self._transformers: Dict[str, _TransformLike] = {}
