@@ -6,7 +6,7 @@ We provide a small DummyDF that mimics minimal DataFrame API used by the helpers
 from pathlib import Path
 from typing import List, Dict, Any
 
-from nopii.cli.commands.diff import (
+from palla.cli.commands.diff import (
     calculate_differences,
     check_data_type_preservation,
     save_diff_results,

@@ -2,7 +2,7 @@
 Tests for PolicyValidator including per-action options validation.
 """
 
-from nopii.policy.validator import PolicyValidator
+from palla.policy.validator import PolicyValidator
 
 
 def test_validator_valid_policy_minimal():

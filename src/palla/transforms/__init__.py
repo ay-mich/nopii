@@ -1,5 +1,5 @@
 """
-Transformation module for nopii.
+Transformation module for palla.
 
 This module provides various transformation strategies for protecting PII data.
 """

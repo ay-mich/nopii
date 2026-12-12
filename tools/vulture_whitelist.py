@@ -4,7 +4,7 @@ This file is not executed; vulture parses it to infer usage.
 """
 
 # CLI commands
-from nopii.cli.commands import policy as _policy
+from palla.cli.commands import policy as _policy
 
 _policy.create_policy
 _policy.validate_policy
@@ -12,7 +12,7 @@ _policy.inspect_policy
 _policy.test_policy
 
 # CLI utilities that may be wired by future options
-from nopii.cli import utils as _cli_utils
+from palla.cli import utils as _cli_utils
 
 _cli_utils.save_scan_results
 _cli_utils.validate_file_path
@@ -22,8 +22,8 @@ _cli_utils.setup_logging
 _cli_utils.print_summary
 
 # Core models analytics helpers
-from nopii.core.models import RiskLevel as _RiskLevel
-from nopii.core.models import AuditReport as _AuditReport
+from palla.core.models import RiskLevel as _RiskLevel
+from palla.core.models import AuditReport as _AuditReport
 
 _RiskLevel
 _AuditReport.get_coverage_by_type
@@ -31,7 +31,7 @@ _AuditReport.get_risk_factors
 _AuditReport.passes_threshold
 
 # Policy loader convenience API
-from nopii.policy.loader import PolicyLoader as _PolicyLoader
+from palla.policy.loader import PolicyLoader as _PolicyLoader
 
 _PolicyLoader
 _PolicyLoader.load_from_file
@@ -40,14 +40,14 @@ _PolicyLoader.save_to_file
 _PolicyLoader.validate_file
 
 # Policy validator helpers
-from nopii.policy.validator import PolicyValidator as _PolicyValidator
+from palla.policy.validator import PolicyValidator as _PolicyValidator
 
 _PolicyValidator._find_duplicates
 _PolicyValidator.validate_transformation_options
 
 # Registries admin operations
-from nopii.detectors.registry import DetectorRegistry as _DetReg
-from nopii.transforms.registry import TransformRegistry as _TransReg
+from palla.detectors.registry import DetectorRegistry as _DetReg
+from palla.transforms.registry import TransformRegistry as _TransReg
 
 _DetReg.unregister
 _DetReg.get_detector_info
@@ -59,15 +59,15 @@ _TransReg.batch_transform
 _TransReg.get_supported_transformations
 
 # Reporting calculator extras
-from nopii.reporting.coverage import CoverageCalculator as _CovCalc
+from palla.reporting.coverage import CoverageCalculator as _CovCalc
 
 _CovCalc.calculate_data_quality_metrics
 
 # SDK public surface
-from nopii.sdk.client import NoPIIClient as _Client
-from nopii.sdk.transform import SDKTransform as _SDKTransform
-from nopii.sdk.policy import SDKPolicy as _SDKPolicy
-from nopii.sdk.scanner import SDKScanner as _SDKScanner
+from palla.sdk.client import PallaClient as _Client
+from palla.sdk.transform import SDKTransform as _SDKTransform
+from palla.sdk.policy import SDKPolicy as _SDKPolicy
+from palla.sdk.scanner import SDKScanner as _SDKScanner
 
 _Client.current_policy
 _Client.update_policy

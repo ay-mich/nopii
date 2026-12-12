@@ -2,11 +2,11 @@
 Tests for PII detectors.
 """
 
-from nopii.detectors.email import EmailDetector
-from nopii.detectors.phone import PhoneDetector
-from nopii.detectors.ssn import SSNDetector
-from nopii.detectors.credit_card import CreditCardDetector
-from nopii.detectors.registry import DetectorRegistry
+from palla.detectors.email import EmailDetector
+from palla.detectors.phone import PhoneDetector
+from palla.detectors.ssn import SSNDetector
+from palla.detectors.credit_card import CreditCardDetector
+from palla.detectors.registry import DetectorRegistry
 
 
 class TestEmailDetector:
@@ -230,7 +230,7 @@ class TestDetectorRegistry:
         registry = DetectorRegistry()
 
         # Create a simple custom detector that inherits from BaseDetector
-        from nopii.detectors.base import BaseDetector
+        from palla.detectors.base import BaseDetector
 
         class CustomDetector(BaseDetector):
             def __init__(self):

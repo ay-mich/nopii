@@ -1,5 +1,5 @@
 """
-Command-line interface for nopii.
+Command-line interface for palla.
 """
 
 from .main import main

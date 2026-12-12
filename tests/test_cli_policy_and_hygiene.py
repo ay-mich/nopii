@@ -7,14 +7,14 @@ from pathlib import Path
 
 from click.testing import CliRunner
 
-import nopii.sdk.client as sdk_client_mod
-import nopii.sdk.transform as sdk_transform_mod
-from nopii.cli.commands.diff import save_diff_results
-from nopii.cli.main import cli
-from nopii.core.models import AuditReport, ScanResult
-from nopii.reporting.generators import HTMLReportGenerator, MarkdownReportGenerator
-from nopii.sdk import NoPIIClient
-from nopii.sdk.transform import SDKTransform
+import palla.sdk.client as sdk_client_mod
+import palla.sdk.transform as sdk_transform_mod
+from palla.cli.commands.diff import save_diff_results
+from palla.cli.main import cli
+from palla.core.models import AuditReport, ScanResult
+from palla.reporting.generators import HTMLReportGenerator, MarkdownReportGenerator
+from palla.sdk import PallaClient
+from palla.sdk.transform import SDKTransform
 
 
 def test_cli_policy_lifecycle(tmp_path: Path):
@@ -155,7 +155,7 @@ def test_sdk_works_when_pandas_unavailable(monkeypatch):
     monkeypatch.setattr(sdk_client_mod, "pd", None)
     monkeypatch.setattr(sdk_transform_mod, "pd", None)
 
-    client = NoPIIClient()
+    client = PallaClient()
     scan_summary = client.quick_scan("Contact alice@example.com")
     assert scan_summary["total_findings"] >= 1
 

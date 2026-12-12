@@ -3,7 +3,7 @@
 Detectors and Transformers Deep Dive
 ====================================
 
-This example explores the detection and transformation capabilities of nopii:
+This example explores the detection and transformation capabilities of palla:
 - Available PII detectors and their capabilities
 - Transformation methods and options
 - Testing different PII types and edge cases
@@ -12,8 +12,8 @@ Run each cell with Shift+Enter or your IDE's cell execution command.
 """
 
 import pandas as pd
-from nopii import (
-    NoPIIClient,
+from palla import (
+    PallaClient,
     DetectorRegistry,
     TransformRegistry,
     create_default_policy,
@@ -91,7 +91,7 @@ print(test_data.head(2))
 # Test detection capabilities
 print("\n🔍 Testing Detection Capabilities:")
 
-client = NoPIIClient()
+client = PallaClient()
 scan_results = client.scan_dataframe(test_data)
 
 print(f"Total findings: {len(scan_results.findings)}")
@@ -151,7 +151,7 @@ for action, description in transformation_tests:
     print(f"\n{action.upper()}: {description}")
 
     # Create a simple policy for this transformation
-    from nopii import Policy, Rule
+    from palla import Policy, Rule
 
     test_policy = Policy(
         name=f"test_{action}",
@@ -160,7 +160,7 @@ for action, description in transformation_tests:
         default_action=action,
     )
 
-    test_client = NoPIIClient(policy=test_policy)
+    test_client = PallaClient(policy=test_policy)
     transformed_df, _ = test_client.transform_dataframe(sample_email_data)
 
     print(f"  Original: {sample_email_data['email'].iloc[0]}")
@@ -190,7 +190,7 @@ for i, options in enumerate(masking_options, 1):
         default_action="mask",
     )
 
-    test_client = NoPIIClient(policy=test_policy)
+    test_client = PallaClient(policy=test_policy)
     transformed_df, _ = test_client.transform_dataframe(sample_phone_data)
 
     print(f"  Original: {sample_phone_data['phone'].iloc[0]}")
@@ -254,7 +254,7 @@ if confidences:
 
 # %%
 print("\n🎯 Key Insights:")
-print("1. NoPII includes comprehensive detectors for common PII types")
+print("1. Palla includes comprehensive detectors for common PII types")
 print("2. Multiple transformation methods available for different use cases")
 print("3. Transformation options allow fine-tuned control over output")
 print("4. Mixed content is automatically parsed for multiple PII types")
@@ -360,7 +360,7 @@ except Exception as e:
 
     # Fallback: manual batch processing
     print("Using manual batch processing:")
-    batch_client = NoPIIClient()
+    batch_client = PallaClient()
 
     for i, dataset in enumerate(datasets):
         transformed_df, _ = batch_client.transform_dataframe(dataset)
@@ -422,7 +422,7 @@ complex_data = pd.DataFrame(
 )
 
 # Create policy with different actions for different PII types
-from nopii import Policy, Rule
+from palla import Policy, Rule
 
 complex_policy = Policy(
     name="complex_transformation",
@@ -436,7 +436,7 @@ complex_policy = Policy(
     default_action="mask",
 )
 
-complex_client = NoPIIClient(policy=complex_policy)
+complex_client = PallaClient(policy=complex_policy)
 transformed_complex, _ = complex_client.transform_dataframe(complex_data)
 
 print("Complex transformation example:")

@@ -2,7 +2,7 @@
 Additional tests for DetectorRegistry helpers.
 """
 
-from nopii.detectors.registry import DetectorRegistry
+from palla.detectors.registry import DetectorRegistry
 
 
 def test_registry_get_detectors_by_type_and_configure():

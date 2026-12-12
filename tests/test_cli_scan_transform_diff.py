@@ -3,8 +3,8 @@ import json
 import pandas as pd
 from click.testing import CliRunner
 
-from nopii.cli.main import cli
-from nopii.cli.utils import format_findings_table
+from palla.cli.main import cli
+from palla.cli.utils import format_findings_table
 
 
 def test_cli_scan_json_output_and_exit_code(tmp_path: Path):

@@ -15,8 +15,8 @@ Run each cell with Shift+Enter or your IDE's cell execution command.
 import pandas as pd
 import time
 from pathlib import Path
-from nopii import (
-    NoPIIClient,
+from palla import (
+    PallaClient,
     create_default_policy,
     Policy,
     Rule,
@@ -59,7 +59,7 @@ print(test_data.head(3))
 # Perform comprehensive PII scanning
 print("\n🔍 Comprehensive PII Scanning:")
 
-client = NoPIIClient()
+client = PallaClient()
 scan_results = client.scan_dataframe(test_data, dataset_name="customer_data")
 
 print("Scan Results Summary:")
@@ -280,7 +280,7 @@ sample_data = test_data.head(10)
 policy_comparison = {}
 
 for policy_name, policy in policies.items():
-    policy_client = NoPIIClient(policy=policy)
+    policy_client = PallaClient(policy=policy)
 
     # Measure performance
     start_time = time.time()
@@ -557,7 +557,7 @@ for method in transformation_methods:
         default_action=method,
     )
 
-    method_client = NoPIIClient(policy=method_policy)
+    method_client = PallaClient(policy=method_policy)
 
     # Measure performance
     start_time = time.time()
@@ -710,7 +710,7 @@ policy_metrics = {}
 test_sample = test_data.head(50)
 
 for policy_name, policy in comprehensive_policies.items():
-    policy_client = NoPIIClient(policy=policy)
+    policy_client = PallaClient(policy=policy)
 
     # Measure comprehensive metrics
     start_time = time.time()

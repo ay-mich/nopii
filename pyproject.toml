@@ -1,6 +1,6 @@
 [project]
-name = "nopii"
-version = "0.1.5"
+name = "palla"
+version = "0.2.0"
 description = "A batteries-included Python toolkit for detecting, transforming, masking, pseudonymizing, and auditing PII across data engineering workflows"
 readme = "README.md"
 authors = [
@@ -47,14 +47,13 @@ dev = [
 # keep for compatibility if needed in the future (currently minimal extras)
 
 [project.scripts]
-nopii = "nopii.cli:main"
-no-pii = "nopii.cli:main"
+palla = "palla.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/ay-mich/nopii"
-Documentation = "https://ay-mich.github.io/nopii/nopii.html"
-Repository = "https://github.com/ay-mich/nopii"
-Issues = "https://github.com/ay-mich/nopii/issues"
+Homepage = "https://github.com/ay-mich/palla"
+Documentation = "https://ay-mich.github.io/palla/palla.html"
+Repository = "https://github.com/ay-mich/palla"
+Issues = "https://github.com/ay-mich/palla/issues"
 
 [build-system]
 requires = ["setuptools>=61.0", "wheel"]
@@ -76,7 +75,7 @@ warn_redundant_casts = true
 warn_no_return = true
 warn_unreachable = true
 strict_equality = true
-files = ["src/nopii"]
+files = ["src/palla"]
 
 [tool.ruff.lint.per-file-ignores]
 "examples/*" = ["E402", "F841", "T201"]
@@ -99,7 +98,7 @@ python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
 addopts = [
-  "--cov=nopii",
+  "--cov=palla",
   "--cov-report=term-missing",
   "--cov-fail-under=40",
 ]

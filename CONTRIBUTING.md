@@ -1,6 +1,6 @@
-# Contributing to NoPII
+# Contributing to Palla
 
-Thank you for your interest in contributing to NoPII! This guide will help you get started.
+Thank you for your interest in contributing to Palla! This guide will help you get started.
 
 ## Getting Started
 
@@ -15,8 +15,8 @@ Thank you for your interest in contributing to NoPII! This guide will help you g
 1. **Fork and Clone**
 
    ```bash
-   git clone https://github.com/YOUR_USERNAME/nopii.git
-   cd nopii
+   git clone https://github.com/YOUR_USERNAME/palla.git
+   cd palla
    ```
 
 2. **Create Development Environment**

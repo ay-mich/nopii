@@ -272,8 +272,8 @@ def print_summary(scan_results: List[ScanResult]) -> None:
 
 
 def get_config_dir() -> Path:
-    """Get the configuration directory for nopii."""
-    config_dir = Path.home() / ".nopii"
+    """Get the configuration directory for palla."""
+    config_dir = Path.home() / ".palla"
     config_dir.mkdir(exist_ok=True)
     return config_dir
 

@@ -113,7 +113,7 @@ class Transform:
             except Exception as e:
                 # Proceed without pre-casting; log for diagnostics.
                 logging.debug(
-                    "nopii.transform: skipping pre-cast for columns due to error: %s",
+                    "palla.transform: skipping pre-cast for columns due to error: %s",
                     e,
                 )
 

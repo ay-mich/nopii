@@ -1,9 +1,9 @@
 # %%
 """
-Getting Started with NoPII
+Getting Started with Palla
 ==========================
 
-This example covers the fundamentals of using the nopii package:
+This example covers the fundamentals of using the palla package:
 - Basic PII detection and transformation
 - Understanding policies and rules
 - Working with different data formats
@@ -14,14 +14,14 @@ Run each cell with Shift+Enter or your IDE's cell execution command.
 import pandas as pd
 
 # %%
-# Import the main nopii components
-from nopii import NoPIIClient, create_default_policy, Policy, Rule
+# Import the main palla components
+from palla import PallaClient, create_default_policy, Policy, Rule
 
-print("✅ Successfully imported nopii")
+print("✅ Successfully imported palla")
 
 # %%
 # Create a client with the default policy
-client = NoPIIClient()
+client = PallaClient()
 
 print(f"📋 Client initialized with policy: {client.current_policy.name}")
 print(f"🔍 Available detectors: {len(client.list_detectors())}")
@@ -129,7 +129,7 @@ custom_policy = Policy(
 # %%
 # Use the custom policy
 print("\n🎯 Using Custom Policy:")
-custom_client = NoPIIClient(policy=custom_policy)
+custom_client = PallaClient(policy=custom_policy)
 
 # Transform with custom policy
 custom_transformed_df, custom_audit = custom_client.transform_dataframe(sample_data)
@@ -162,7 +162,7 @@ print(f"Transformed: {transformed_text}")
 # %%
 # Key takeaways and next steps
 print("\n" + "🎯 Key Takeaways:")
-print("1. NoPIIClient provides easy access to PII detection and transformation")
+print("1. PallaClient provides easy access to PII detection and transformation")
 print("2. quick_scan() gives a fast overview, scan_dataframe() provides details")
 print("3. Policies control how different PII types are transformed")
 print("4. Custom policies allow fine-tuned control over transformations")

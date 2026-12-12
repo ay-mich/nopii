@@ -4,17 +4,17 @@ on:
   push:
     branches: [main]
     paths:
-      - 'src/**'
-      - 'pyproject.toml'
-      - 'README.md'
-      - '.github/workflows/docs.yml'
+      - "src/**"
+      - "pyproject.toml"
+      - "README.md"
+      - ".github/workflows/docs.yml"
   pull_request:
     branches: [main]
     paths:
-      - 'src/**'
-      - 'pyproject.toml'
-      - 'README.md'
-      - '.github/workflows/docs.yml'
+      - "src/**"
+      - "pyproject.toml"
+      - "README.md"
+      - ".github/workflows/docs.yml"
 
 permissions:
   contents: read
@@ -43,7 +43,7 @@ jobs:
 
       - name: Generate documentation
         run: |
-          pdoc nopii -o site
+          pdoc palla -o site
 
       - name: Upload artifact
         if: github.ref == 'refs/heads/main'

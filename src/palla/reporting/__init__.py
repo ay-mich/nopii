@@ -1,5 +1,5 @@
 """
-Reporting module for nopii.
+Reporting module for palla.
 
 Provides audit report generation and coverage scoring functionality.
 """

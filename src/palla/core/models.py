@@ -1,5 +1,5 @@
 """
-Core data models for nopii.
+Core data models for palla.
 
 This module defines the fundamental data structures used throughout the package,
 including policies, findings, scan results, and audit reports.

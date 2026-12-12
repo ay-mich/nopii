@@ -17,7 +17,7 @@ import numpy as np
 import sqlite3
 import json
 from pathlib import Path
-from nopii import NoPIIClient, Policy, Rule
+from palla import PallaClient, Policy, Rule
 
 # %%
 # Real-world data processing pipeline
@@ -77,7 +77,7 @@ print("\n" + "🐼 Pandas Integration with Error Handling:")
 def safe_pii_processing(df, dataset_name="unknown"):
     """Safely process PII data with comprehensive error handling"""
     try:
-        client = NoPIIClient()
+        client = PallaClient()
 
         # Validate input
         if df is None or df.empty:
@@ -137,7 +137,7 @@ def process_database_table(connection_string, table_name, chunk_size=1000):
         print(f"Created table 'customers' with {len(customer_data)} rows")
 
         # Process data in chunks
-        client = NoPIIClient()
+        client = PallaClient()
         processed_chunks = []
 
         # Read data in chunks
@@ -180,7 +180,7 @@ print("\n" + "💻 CLI Interface Demonstration:")
 
 
 def demonstrate_cli_usage():
-    """Demonstrate nopii CLI functionality"""
+    """Demonstrate palla CLI functionality"""
 
     # Create sample data files for CLI testing
     script_dir = Path(__file__).parent
@@ -211,10 +211,10 @@ def demonstrate_cli_usage():
 
     # Demonstrate CLI commands (simulated)
     cli_commands = [
-        f"nopii scan {sample_file}",
-        f"nopii scan {sample_file} --policy {policy_file}",
-        f"nopii transform {sample_file} --output {data_dir}/transformed_customers.csv",
-        f"nopii report {sample_file} --format html --output {data_dir}/report.html",
+        f"palla scan {sample_file}",
+        f"palla scan {sample_file} --policy {policy_file}",
+        f"palla transform {sample_file} --output {data_dir}/transformed_customers.csv",
+        f"palla report {sample_file} --format html --output {data_dir}/report.html",
     ]
 
     print("\nCLI Usage Examples:")
@@ -225,14 +225,14 @@ def demonstrate_cli_usage():
     try:
         import sys
         from io import StringIO
-        from nopii.cli import main
+        from palla.cli import main
 
         # Capture CLI help output
         old_stdout = sys.stdout
         old_argv = sys.argv
 
         sys.stdout = StringIO()
-        sys.argv = ["nopii", "--help"]
+        sys.argv = ["palla", "--help"]
 
         try:
             main()
@@ -254,7 +254,7 @@ def demonstrate_cli_usage():
 
     # Demonstrate actual CLI functionality
     try:
-        from nopii.cli import main
+        from palla.cli import main
         import sys
         from io import StringIO
 
@@ -265,7 +265,7 @@ def demonstrate_cli_usage():
         old_argv = sys.argv
 
         sys.stdout = StringIO()
-        sys.argv = ["nopii", "scan", str(sample_file)]
+        sys.argv = ["palla", "scan", str(sample_file)]
 
         try:
             main()
@@ -335,7 +335,7 @@ def test_edge_cases():
         ),
     }
 
-    client = NoPIIClient()
+    client = PallaClient()
 
     for case_name, test_df in edge_cases.items():
         print(f"\n  Testing: {case_name}")
@@ -367,7 +367,7 @@ class ProductionPIIProcessor:
     """Production-ready PII processor with logging, monitoring, and error handling"""
 
     def __init__(self, policy=None, enable_logging=True):
-        self.client = NoPIIClient(policy=policy)
+        self.client = PallaClient(policy=policy)
         self.enable_logging = enable_logging
         self.processing_stats = {
             "total_processed": 0,
@@ -556,7 +556,7 @@ def create_pii_pipeline_stage(config):
     def pii_stage(df, stage_name="pii_processing"):
         """Pipeline stage function"""
         try:
-            client = NoPIIClient(policy=config["policy"])
+            client = PallaClient(policy=config["policy"])
 
             # Apply confidence threshold if specified
             if "confidence_threshold" in config:
@@ -628,7 +628,7 @@ import xml.etree.ElementTree as ET
 
 def process_csv_file(file_path, chunk_size=1000):
     """Process CSV files in chunks for memory efficiency"""
-    client = NoPIIClient()
+    client = PallaClient()
     processed_chunks = []
 
     try:
@@ -653,7 +653,7 @@ def process_csv_file(file_path, chunk_size=1000):
 
 def process_json_file(file_path):
     """Process JSON files with nested PII data"""
-    client = NoPIIClient()
+    client = PallaClient()
 
     try:
         with open(file_path, "r") as f:
@@ -686,7 +686,7 @@ def process_json_file(file_path):
 
 def process_xml_file(file_path):
     """Process XML files by converting to structured data"""
-    client = NoPIIClient()
+    client = PallaClient()
 
     try:
         tree = ET.parse(file_path)
@@ -822,7 +822,7 @@ class StreamingPIIProcessor:
     """Process streaming data with real-time PII detection and transformation"""
 
     def __init__(self, batch_size=100, flush_interval=5.0):
-        self.client = NoPIIClient()
+        self.client = PallaClient()
         self.batch_size = batch_size
         self.flush_interval = flush_interval
         self.buffer = []
@@ -1025,7 +1025,7 @@ def create_api_integration_pattern():
         """Mock API service for PII processing"""
 
         def __init__(self):
-            self.client = NoPIIClient()
+            self.client = PallaClient()
             self.request_count = 0
 
         def process_request(self, data, request_id=None):
@@ -1095,7 +1095,7 @@ def create_database_integration_pattern():
         """Database processor with connection pooling simulation"""
 
         def __init__(self, pool_size=5):
-            self.client = NoPIIClient()
+            self.client = PallaClient()
             self.pool_size = pool_size
             self.active_connections = 0
 

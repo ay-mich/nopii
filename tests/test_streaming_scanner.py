@@ -5,9 +5,9 @@ Tests for streaming scan in core Scanner and CLI scan path without pandas.
 from pathlib import Path
 from click.testing import CliRunner
 
-from nopii.core.scanner import Scanner
-from nopii.policy.loader import create_default_policy
-from nopii.cli.main import cli
+from palla.core.scanner import Scanner
+from palla.policy.loader import create_default_policy
+from palla.cli.main import cli
 
 
 def test_stream_scan_text_file(tmp_path: Path):

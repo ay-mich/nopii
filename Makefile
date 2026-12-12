@@ -1,4 +1,4 @@
-# Makefile for nopii package development
+# Makefile for palla package development
 .PHONY: help install deps deps-dev test lint format type-check security pre-commit build clean ci
 
 help: ## Show available commands
