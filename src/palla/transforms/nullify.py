@@ -2,7 +2,7 @@
 Nullify transformer for PII protection.
 """
 
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 from .base import BaseTransformer
 from ..core.models import TransformationResult
 
@@ -16,7 +16,7 @@ class NullifyTransformer(BaseTransformer):
         self.placeholder = placeholder
 
     def transform(
-        self, value: str, pii_type: str, options: Dict[str, Any] = None
+        self, value: str, pii_type: str, options: Optional[Dict[str, Any]] = None
     ) -> TransformationResult:
         """Replace value with null/empty string."""
         try:
@@ -27,8 +27,11 @@ class NullifyTransformer(BaseTransformer):
             use_placeholder = options.get("use_placeholder", self.use_placeholder)
             placeholder = options.get("placeholder", self.placeholder)
 
+            transformed_value: Optional[str]
             if use_placeholder:
-                transformed_value = placeholder
+                transformed_value = (
+                    self.placeholder if placeholder is None else str(placeholder)
+                )
             else:
                 transformed_value = None
 
