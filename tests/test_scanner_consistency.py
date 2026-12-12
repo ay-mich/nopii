@@ -5,10 +5,10 @@ from types import SimpleNamespace
 import pandas as pd
 import pytest
 
-from nopii.core.models import Policy, PolicyException, Rule
-from nopii.core.scanner import Scanner
-from nopii.detectors.base import BaseDetector
-from nopii.sdk.scanner import SDKScanner
+from palla.core.models import Policy, PolicyException, Rule
+from palla.core.scanner import Scanner
+from palla.detectors.base import BaseDetector
+from palla.sdk.scanner import SDKScanner
 
 
 class SampleDetector(BaseDetector):

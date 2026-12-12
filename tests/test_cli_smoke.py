@@ -5,8 +5,8 @@ Lightweight smoke tests for the CLI that do not require optional deps.
 from pathlib import Path
 import json
 from click.testing import CliRunner
-from nopii.cli.main import cli
-from nopii import __version__
+from palla.cli.main import cli
+from palla import __version__
 
 
 def test_cli_version_shows_version():

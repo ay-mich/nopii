@@ -1,3 +1,3 @@
 """
-Test suite for nopii package.
+Test suite for palla package.
 """

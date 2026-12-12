@@ -2,8 +2,8 @@
 Tests for SDKPolicy CRUD operations and validation glue without pandas.
 """
 
-from nopii.sdk.policy import SDKPolicy
-from nopii.policy.loader import create_default_policy
+from palla.sdk.policy import SDKPolicy
+from palla.policy.loader import create_default_policy
 
 
 def test_sdkpolicy_rule_crud_and_stats():

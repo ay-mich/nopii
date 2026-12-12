@@ -1,7 +1,7 @@
 import pandas as pd
 
-from nopii.core.transform import Transform
-from nopii.policy.loader import create_default_policy
+from palla.core.transform import Transform
+from palla.policy.loader import create_default_policy
 
 
 def test_transform_dataframe_casts_numeric_phone_column_and_masks():

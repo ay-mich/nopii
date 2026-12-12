@@ -2,8 +2,8 @@
 SDKScanner operations for text and dictionary scanning, coverage metrics, and analysis.
 """
 
-from nopii.sdk.scanner import SDKScanner
-from nopii.core.models import ScanResult, Finding
+from palla.sdk.scanner import SDKScanner
+from palla.core.models import ScanResult, Finding
 from datetime import datetime
 
 

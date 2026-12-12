@@ -3,8 +3,8 @@ Tests for CoverageCalculator across detection, transform, and residual risk.
 """
 
 from datetime import datetime
-from nopii.reporting.coverage import CoverageCalculator
-from nopii.core.models import ScanResult, Finding, AuditReport
+from palla.reporting.coverage import CoverageCalculator
+from palla.core.models import ScanResult, Finding, AuditReport
 
 
 def _mk_scan_result_with(findings):

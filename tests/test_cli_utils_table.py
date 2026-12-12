@@ -2,8 +2,8 @@
 Unit tests for CLI utils format_findings_table.
 """
 
-from nopii.cli.utils import format_findings_table
-from nopii.core.models import Finding
+from palla.cli.utils import format_findings_table
+from palla.core.models import Finding
 
 
 def test_format_findings_table_contains_headers_and_values():

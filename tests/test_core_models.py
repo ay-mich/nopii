@@ -5,7 +5,7 @@ Tests for core models (Policy, Rule, Finding, etc.).
 import pytest
 from datetime import datetime
 
-from nopii.core.models import (
+from palla.core.models import (
     Policy,
     Rule,
     Finding,

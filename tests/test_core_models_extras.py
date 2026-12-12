@@ -3,7 +3,7 @@ Extra tests for core model helpers on AuditReport and ScanResult.
 """
 
 from datetime import datetime
-from nopii.core.models import Finding, ScanResult, AuditReport
+from palla.core.models import Finding, ScanResult, AuditReport
 
 
 def test_audit_report_helpers():

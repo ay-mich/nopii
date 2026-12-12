@@ -11,8 +11,8 @@ except ImportError:
 import tempfile
 from pathlib import Path
 
-from nopii.core.models import Policy, Finding, ScanResult
-from nopii.policy.loader import create_default_policy
+from palla.core.models import Policy, Finding, ScanResult
+from palla.policy.loader import create_default_policy
 
 
 @pytest.fixture

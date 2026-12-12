@@ -4,13 +4,13 @@ Tests for PII transformers.
 
 from typing import Any, Dict
 
-from nopii.transforms.mask import MaskTransformer
-from nopii.transforms.hash import HashTransformer
-from nopii.transforms.tokenize import TokenizeTransformer
-from nopii.transforms.redact import RedactTransformer
-from nopii.transforms.nullify import NullifyTransformer
-from nopii.transforms.registry import TransformRegistry
-from nopii.core.models import TransformationResult
+from palla.transforms.mask import MaskTransformer
+from palla.transforms.hash import HashTransformer
+from palla.transforms.tokenize import TokenizeTransformer
+from palla.transforms.redact import RedactTransformer
+from palla.transforms.nullify import NullifyTransformer
+from palla.transforms.registry import TransformRegistry
+from palla.core.models import TransformationResult
 
 
 class TestMaskTransformer:

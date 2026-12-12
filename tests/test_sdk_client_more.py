@@ -1,24 +1,24 @@
 """
-More tests for NoPIIClient quick_scan and report generation.
+More tests for PallaClient quick_scan and report generation.
 """
 
 from pathlib import Path
 from datetime import datetime
-from nopii.sdk import NoPIIClient
-from nopii.core.models import ScanResult, AuditReport
+from palla.sdk import PallaClient
+from palla.core.models import ScanResult, AuditReport
 
 
 def test_quick_scan_on_file_path(tmp_path: Path):
     p = tmp_path / "note.txt"
     p.write_text("reach me at user@example.com", encoding="utf-8")
-    client = NoPIIClient()
+    client = PallaClient()
     summary = client.quick_scan(str(p))
     assert summary["total_findings"] >= 1
     assert "email" in summary["pii_types"]
 
 
 def test_generate_report_markdown_and_html(tmp_path: Path):
-    client = NoPIIClient()
+    client = PallaClient()
     sr = ScanResult(
         findings=[],
         coverage_score=1.0,

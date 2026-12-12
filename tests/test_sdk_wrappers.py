@@ -1,9 +1,9 @@
 import pandas as pd
 
-from nopii.sdk.transform import SDKTransform
-from nopii.sdk.scanner import SDKScanner
-from nopii.policy.models import Policy, Rule
-from nopii.core.models import Policy as CorePolicy, Rule as CoreRule
+from palla.sdk.transform import SDKTransform
+from palla.sdk.scanner import SDKScanner
+from palla.policy.models import Policy, Rule
+from palla.core.models import Policy as CorePolicy, Rule as CoreRule
 
 
 def test_sdk_transform_dataframe_and_text_and_dict():

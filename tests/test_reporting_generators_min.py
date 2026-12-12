@@ -5,8 +5,8 @@ Minimal tests for JSONReportGenerator sanitization and context fields.
 from datetime import datetime
 from pathlib import Path
 
-from nopii.reporting.generators import JSONReportGenerator
-from nopii.core.models import Finding, ScanResult, AuditReport
+from palla.reporting.generators import JSONReportGenerator
+from palla.core.models import Finding, ScanResult, AuditReport
 
 
 def make_audit_with_sample() -> AuditReport:

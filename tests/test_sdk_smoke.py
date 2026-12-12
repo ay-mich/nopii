@@ -5,19 +5,19 @@ Lightweight smoke tests for SDK high-level flows without pandas.
 from pathlib import Path
 from datetime import datetime
 
-from nopii.sdk import NoPIIClient
-from nopii.core.models import ScanResult, AuditReport
+from palla.sdk import PallaClient
+from palla.core.models import ScanResult, AuditReport
 
 
 def test_quick_scan_text_summary():
-    client = NoPIIClient()
+    client = PallaClient()
     summary = client.quick_scan("Email me at test@example.com")
     assert summary["total_findings"] >= 1
     assert "email" in summary["pii_types"]
 
 
 def test_generate_report_json(tmp_path: Path):
-    client = NoPIIClient()
+    client = PallaClient()
 
     # Build a minimal ScanResult and AuditReport
     sr = ScanResult(
