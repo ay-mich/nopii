@@ -1,11 +1,11 @@
 """
-nopii: Detect, transform, and audit PII in your data.
+palla: Detect, transform, and audit PII in your data.
 
 This package provides comprehensive tools for detecting, transforming, and auditing
 personally identifiable information (PII) across various data formats and sources.
 """
 
-__version__ = "0.1.5"
+__version__ = "0.2.0"
 __author__ = "ay-mich"
 
 
@@ -22,7 +22,7 @@ from .detectors.registry import DetectorRegistry
 from .transforms.registry import TransformRegistry
 
 # SDK - High-level interface
-from .sdk.client import NoPIIClient
+from .sdk.client import PallaClient
 from .sdk.scanner import SDKScanner
 from .sdk.transform import SDKTransform
 from .sdk.policy import SDKPolicy
@@ -52,7 +52,7 @@ __all__ = [
     "DetectorRegistry",
     "TransformRegistry",
     # SDK - High-level interface
-    "NoPIIClient",
+    "PallaClient",
     "SDKScanner",
     "SDKTransform",
     "SDKPolicy",

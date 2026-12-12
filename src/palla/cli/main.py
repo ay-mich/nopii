@@ -1,5 +1,5 @@
 """
-Main CLI entry point for nopii.
+Main CLI entry point for palla.
 """
 
 import sys
@@ -30,7 +30,7 @@ from .. import __version__
 @click.pass_context
 def cli(ctx, policy, verbose):
     """
-    nopii: detect, transform, and audit PII in your data.
+    palla: detect, transform, and audit PII in your data.
 
     Detect, transform, and audit personally identifiable information (PII)
     in your data with policy-driven configuration.

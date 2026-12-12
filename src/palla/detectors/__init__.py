@@ -1,5 +1,5 @@
 """
-PII detection module for nopii.
+PII detection module for palla.
 
 This module provides various detectors for identifying personally identifiable
 information (PII) in text data.

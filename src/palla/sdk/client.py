@@ -1,7 +1,7 @@
 """
-Main client class for the nopii SDK.
+Main client class for the palla SDK.
 
-This module provides the high-level NoPIIClient interface for easy PII detection
+This module provides the high-level PallaClient interface for easy PII detection
 and transformation operations.
 """
 
@@ -29,27 +29,27 @@ from .transform import SDKTransform
 from .policy import SDKPolicy
 
 
-class NoPIIClient:
+class PallaClient:
     """
-    Main client class for the nopii SDK.
+    Main client class for the palla SDK.
 
     Provides a high-level interface for PII detection, transformation, and reporting.
     Supports text, DataFrames, and file processing with automatic policy management.
 
     Examples:
         Basic usage:
-        >>> client = NoPIIClient()
+        >>> client = PallaClient()
         >>> findings = client.scan_text("Contact john@example.com")
         >>> clean_text, audit = client.transform_text("Contact john@example.com")
 
         With custom policy:
-        >>> client = NoPIIClient("my_policy.yaml")
+        >>> client = PallaClient("my_policy.yaml")
         >>> df_clean, audit = client.transform_dataframe(df)
     """
 
     def __init__(self, policy: Optional[Union[str, Path, Policy, dict]] = None):
         """
-        Initialize the NoPII client.
+        Initialize the Palla client.
 
         Args:
             policy: Policy configuration. Can be:
@@ -381,4 +381,4 @@ class NoPIIClient:
 
     def __repr__(self) -> str:
         """String representation of the client."""
-        return f"NoPIIClient(policy='{self._policy.name}')"
+        return f"PallaClient(policy='{self._policy.name}')"

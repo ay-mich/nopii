@@ -5,6 +5,6 @@ This module re-exports the core Policy and Rule models for backward compatibilit
 and to provide a clear interface for policy-related models.
 """
 
-from nopii.core.models import Policy, Rule
+from palla.core.models import Policy, Rule
 
 __all__ = ["Policy", "Rule"]

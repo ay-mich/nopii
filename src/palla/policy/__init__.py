@@ -1,5 +1,5 @@
 """
-Policy management module for nopii.
+Policy management module for palla.
 
 This module provides policy loading, validation, and management functionality.
 """
