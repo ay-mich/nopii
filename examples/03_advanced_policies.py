@@ -14,15 +14,15 @@ Run each cell with Shift+Enter or your IDE's cell execution command.
 
 import pandas as pd
 from pathlib import Path
-from nopii import (
-    NoPIIClient,
+from palla import (
+    PallaClient,
     Policy,
     Rule,
     create_default_policy,
     load_policy,
     save_policy,
 )
-from nopii.policy import load_policy_from_dict
+from palla.policy import load_policy_from_dict
 
 # %%
 # Examine the default policy structure
@@ -120,7 +120,7 @@ print("Original data:")
 print(test_data.head(2))
 
 # Apply custom policy
-custom_client = NoPIIClient(policy=custom_policy)
+custom_client = PallaClient(policy=custom_policy)
 transformed_df, audit_report = custom_client.transform_dataframe(test_data)
 
 print("\nTransformed data:")
@@ -224,13 +224,13 @@ print("Original data:")
 print(sample_data)
 
 # Test with development policy
-dev_client = NoPIIClient(policy=dev_policy)
+dev_client = PallaClient(policy=dev_policy)
 dev_result, _ = dev_client.transform_dataframe(sample_data)
 print("\nDevelopment policy result:")
 print(dev_result)
 
 # Test with production policy
-prod_client = NoPIIClient(policy=prod_policy)
+prod_client = PallaClient(policy=prod_policy)
 prod_result, _ = prod_client.transform_dataframe(sample_data)
 print("\nProduction policy result:")
 print(prod_result)
@@ -311,7 +311,7 @@ test_advanced_data = pd.DataFrame(
     }
 )
 
-advanced_client = NoPIIClient(policy=advanced_policy)
+advanced_client = PallaClient(policy=advanced_policy)
 advanced_result, advanced_audit = advanced_client.transform_dataframe(
     test_advanced_data
 )
@@ -466,7 +466,7 @@ frameworks = [("GDPR", gdpr_policy), ("HIPAA", hipaa_policy), ("CCPA", ccpa_poli
 
 for framework_name, policy in frameworks:
     print(f"\n{framework_name} Transformation:")
-    client = NoPIIClient(policy=policy)
+    client = PallaClient(policy=policy)
     transformed_df, audit = client.transform_dataframe(compliance_test_data)
 
     print(f"  Coverage: {audit.coverage_score:.1%}")
@@ -487,9 +487,9 @@ import os
 
 def load_policy_from_environment():
     """Load policy based on environment variables"""
-    env = os.getenv("NOPII_ENV", "development").lower()
-    region = os.getenv("NOPII_REGION", "us").lower()
-    compliance = os.getenv("NOPII_COMPLIANCE", "").lower()
+    env = os.getenv("PALLA_ENV", "development").lower()
+    region = os.getenv("PALLA_REGION", "us").lower()
+    compliance = os.getenv("PALLA_COMPLIANCE", "").lower()
 
     print(f"Environment: {env}")
     print(f"Region: {region}")
@@ -547,9 +547,9 @@ print("\nTesting environment-based policy loading:")
 
 # Simulate different environments
 test_environments = [
-    {"NOPII_ENV": "development", "NOPII_REGION": "us", "NOPII_COMPLIANCE": ""},
-    {"NOPII_ENV": "production", "NOPII_REGION": "eu", "NOPII_COMPLIANCE": "gdpr"},
-    {"NOPII_ENV": "production", "NOPII_REGION": "us", "NOPII_COMPLIANCE": "hipaa"},
+    {"PALLA_ENV": "development", "PALLA_REGION": "us", "PALLA_COMPLIANCE": ""},
+    {"PALLA_ENV": "production", "PALLA_REGION": "eu", "PALLA_COMPLIANCE": "gdpr"},
+    {"PALLA_ENV": "production", "PALLA_REGION": "us", "PALLA_COMPLIANCE": "hipaa"},
 ]
 
 for env_vars in test_environments:
@@ -571,7 +571,7 @@ for env_vars in test_environments:
         print(f"❌ Failed to load policy: {e}")
 
 # Clean up environment variables
-for key in ["NOPII_ENV", "NOPII_REGION", "NOPII_COMPLIANCE"]:
+for key in ["PALLA_ENV", "PALLA_REGION", "PALLA_COMPLIANCE"]:
     os.environ.pop(key, None)
 
 # %%
@@ -602,7 +602,7 @@ print(f"Comparing policies on {len(comparison_data)} rows:")
 
 performance_results = []
 for policy_name, policy in policies_to_compare:
-    client = NoPIIClient(policy=policy)
+    client = PallaClient(policy=policy)
 
     # Measure transformation time
     start_time = time.time()

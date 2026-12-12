@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-NoPII Compliance and Governance Examples
+Palla Compliance and Governance Examples
 
-This example demonstrates how to configure NoPII for various compliance frameworks
+This example demonstrates how to configure Palla for various compliance frameworks
 including GDPR, HIPAA, CCPA, and other regulatory requirements. It covers:
 
 1. Compliance-specific policy configurations
@@ -23,11 +23,11 @@ from typing import Dict, List, Any
 from dataclasses import dataclass
 from enum import Enum
 
-# Import NoPII components
-from nopii import NoPIIClient, Policy, Rule
+# Import Palla components
+from palla import PallaClient, Policy, Rule
 
 # %%
-print("🏛️ NoPII Compliance and Governance Examples")
+print("🏛️ Palla Compliance and Governance Examples")
 print("=" * 50)
 
 # %%
@@ -373,7 +373,7 @@ def test_compliance_policy(
     policy: Policy, test_data: pd.DataFrame, framework_name: str
 ):
     """Test a compliance policy against test data"""
-    client = NoPIIClient(policy=policy)
+    client = PallaClient(policy=policy)
 
     print(f"\nTesting {framework_name} policy:")
     print(f"  Policy: {policy.name}")

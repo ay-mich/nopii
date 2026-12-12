@@ -1,15 +1,15 @@
-# Releasing nopii
+# Releasing palla
 
-This document describes how we cut and publish releases of the `nopii` package
+This document describes how we cut and publish releases of the `palla` package
 to TestPyPI and PyPI using GitHub Actions with PyPI Trusted Publishers (OIDC).
 It’s written for maintainers and is safe to share publicly.
 
 ## Overview
 
-- Source repository: https://github.com/ay-mich/nopii
-- Distribution name (PyPI): `nopii`
-- Import package: `nopii`
-- CLI commands: `nopii` (preferred) and `no-pii` (alias)
+- Source repository: https://github.com/ay-mich/palla
+- Distribution name (PyPI): `palla`
+- Import package: `palla`
+- CLI command: `palla`
 - CI workflow: `.github/workflows/publish.yml`
 - Build tool: `uv build` (produces wheel + sdist in `dist/`)
 - Publisher: PyPI/TestPyPI Trusted Publisher via GitHub OIDC (no API tokens)
@@ -19,16 +19,16 @@ It’s written for maintainers and is safe to share publicly.
 - We follow semantic versioning (MAJOR.MINOR.PATCH), with optional pre-release tags (e.g., `-rc.1`).
 - The version appears in two places and must be kept in sync:
   - `pyproject.toml` `[project].version`
-  - `src/nopii/__init__.py` `__version__`
+  - `src/palla/__init__.py` `__version__`
 
 ## One-time setup (per index)
 
-Add a [GitHub Trusted Publisher](https://docs.pypi.org/trusted-publishers/adding-a-publisher/) to the `nopii` project on each index.
+Add a [GitHub Trusted Publisher](https://docs.pypi.org/trusted-publishers/adding-a-publisher/) to the `palla` project on each index.
 
 | Field             | TestPyPI      | PyPI           |
 | ----------------- | ------------- | -------------- |
 | Owner             | `ay-mich`     | `ay-mich`      |
-| Repository        | `nopii`       | `nopii`        |
+| Repository        | `palla`       | `palla`        |
 | Workflow filename | `publish.yml` | `publish.yml`  |
 | Environment       | Leave blank   | `pypi-release` |
 
@@ -52,7 +52,7 @@ Add a [GitHub Trusted Publisher](https://docs.pypi.org/trusted-publishers/adding
 - [ ] Update `CHANGELOG.md`: finalize the version section and today’s date.
 - [ ] Bump version in both files:
   - `pyproject.toml`
-  - `src/nopii/__init__.py`
+  - `src/palla/__init__.py`
 - [ ] (Optional) Local sanity build and metadata validation:
   ```bash
   uv build
@@ -67,10 +67,10 @@ Use RCs to test the pipeline without publishing to PyPI.
 git switch main
 git pull
 
-# Bump version to e.g. 0.1.1rc1 in pyproject.toml and src/nopii/__init__.py
-git commit -am "release: v0.1.1-rc.1"
-git tag -a v0.1.1-rc.1 -m "NoPII v0.1.1-rc.1"
-git push --atomic origin main refs/tags/v0.1.1-rc.1
+# Bump version to e.g. 0.2.1rc1 in pyproject.toml and src/palla/__init__.py
+git commit -am "release: v0.2.1-rc.1"
+git tag -a v0.2.1-rc.1 -m "Palla v0.2.1-rc.1"
+git push --atomic origin main refs/tags/v0.2.1-rc.1
 ```
 
 What happens:
@@ -81,9 +81,9 @@ What happens:
 Verify on TestPyPI:
 
 ```bash
-uv pip install -i https://test.pypi.org/simple nopii==0.1.1rc1
-python -c "import nopii; print(nopii.__version__)"
-nopii --version
+uv pip install -i https://test.pypi.org/simple palla==0.2.1rc1
+python -c "import palla; print(palla.__version__)"
+palla --version
 ```
 
 Note: pre-release normalization may omit the dash in the install spec (e.g., `0.1.1rc1`).
@@ -94,10 +94,10 @@ Note: pre-release normalization may omit the dash in the install spec (e.g., `0.
 git switch main
 git pull
 
-# Bump version to e.g. 0.1.1 in pyproject.toml and src/nopii/__init__.py
-git commit -am "release: v0.1.1"
-git tag -a v0.1.1 -m "NoPII v0.1.1"
-git push --atomic origin main refs/tags/v0.1.1
+# Bump version to e.g. 0.2.1 in pyproject.toml and src/palla/__init__.py
+git commit -am "release: v0.2.1"
+git tag -a v0.2.1 -m "Palla v0.2.1"
+git push --atomic origin main refs/tags/v0.2.1
 ```
 
 What happens:
@@ -108,9 +108,9 @@ What happens:
 Post-release verification:
 
 ```bash
-pip install -U nopii==0.1.1
-python -c "import nopii; print(nopii.__version__)"
-nopii --version
+pip install -U palla==0.2.1
+python -c "import palla; print(palla.__version__)"
+palla --version
 ```
 
 ## Local/manual publishing (rare)
@@ -138,10 +138,10 @@ uv publish
 - CI waits for approval / “Required reviewers”:
   - Approve the `pypi-release` environment in the Actions UI.
 - Can't install from TestPyPI:
-  - Use the TestPyPI index: `uv pip install -i https://test.pypi.org/simple nopii==X.Y.Z`
-  - Or `pip install --extra-index-url https://test.pypi.org/simple nopii==X.Y.Z`
+  - Use the TestPyPI index: `uv pip install -i https://test.pypi.org/simple palla==X.Y.Z`
+  - Or `pip install --extra-index-url https://test.pypi.org/simple palla==X.Y.Z`
 - CLI/import mismatch:
-  - Distribution is `nopii`, import is `nopii`, CLI is `nopii` or `no-pii`.
+  - Distribution is `palla`, import is `palla`, CLI is `palla`.
 - Metadata check fails:
   - Run `python -m twine check dist/*` locally and correct errors (e.g., invalid URLs).
 
@@ -157,7 +157,7 @@ uv publish
 
 ## Summary (quick start)
 
-1. Update CHANGELOG and bump version in `pyproject.toml` and `src/nopii/__init__.py`.
+1. Update CHANGELOG and bump version in `pyproject.toml` and `src/palla/__init__.py`.
 2. Commit: `release: vX.Y.Z`.
 3. Create an annotated tag and push the branch and that tag together.
 4. Approve the `pypi-release` environment when prompted (stable only).

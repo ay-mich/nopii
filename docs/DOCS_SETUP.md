@@ -17,7 +17,7 @@ To generate and preview documentation locally:
 pip install pdoc
 
 # Generate documentation (output to gitignored site/ directory)
-pdoc nopii -o site
+pdoc palla -o site
 
 # Preview locally
 cd site && python -m http.server 8000
@@ -35,7 +35,7 @@ Then open http://localhost:8000 in your browser.
 ## Documentation URL
 
 Once set up, your documentation will be available at:
-`https://ay-mich.github.io/nopii/nopii.html`
+`https://ay-mich.github.io/palla/palla.html`
 
 ## Adding Documentation
 
