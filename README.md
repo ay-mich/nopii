@@ -5,6 +5,8 @@
 [![CI](https://github.com/ay-mich/palla/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ay-mich/palla/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://github.com/ay-mich/palla/blob/v0.2.0/LICENSE)
 
+**Palla** _(Latin palla, a Roman cloak or mantle; the root of "pall")_ — named for veiling sensitive personal data before it leaves your hands.
+
 Find and mask sensitive values before you share a CSV, export a report, or hand a dataset to another team. Palla _(previously published as `nopii`)_ runs locally as a Python CLI and SDK.
 
 - **Inspect what was detected.** Find emails, phone numbers, and other identifiers with confidence scores and locations.
