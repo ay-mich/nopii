@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-12
+
+### Changed
+
+- **Breaking**: Rename the project, PyPI distribution, Python package, and CLI from `nopii` to `palla` (`pip install palla`, `import palla`, `palla ...`).
+- **Breaking**: Rename the high-level SDK client from `NoPIIClient` to `PallaClient` and move the default CLI configuration directory from `~/.nopii` to `~/.palla`.
+- **Breaking**: Remove the legacy `no-pii` CLI script alias in favor of `palla`.
+- Update repository URLs, documentation, examples, release guides, and terminal demo visuals for Palla.
+
 ## [0.1.5] - 2026-12-09
 
 ### Security
@@ -102,4 +111,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Current Release**: Full support with bug fixes and security updates.
 - **Previous Minor**: Security updates only.
 
-For detailed information about each release, see the [GitHub Releases](https://github.com/ay-mich/nopii/releases) page.
+For detailed information about each release, see the [GitHub Releases](https://github.com/ay-mich/palla/releases) page.
