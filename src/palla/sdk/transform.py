@@ -308,7 +308,7 @@ class SDKTransform:
         transformer_name: str,
         test_data: str,
         options: Optional[Dict[str, Any]] = None,
-    ) -> str:
+    ) -> Optional[str]:
         """
         Test a specific transformer against sample data.
 
@@ -318,14 +318,14 @@ class SDKTransform:
             options: Optional transformer options
 
         Returns:
-            Transformed data
+            Transformed data, or None if the transformer intentionally nullifies it
         """
         result = self._transform.transform_registry.transform(
             test_data, "unknown", transformer_name, options or {}
         )
         if not result.success:
             raise ValueError(result.error_message or "Transformation failed")
-        return result.transformed_value or test_data
+        return result.transformed_value
 
     def calculate_transformation_stats(
         self, audit_report: AuditReport

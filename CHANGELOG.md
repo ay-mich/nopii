@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Preserve intentional `None` and empty-string outputs for `nullify` across `Transform` (`transform_text`, `transform_text_with_report`, `transform_dict`, `transform_dataframe`) and `SDKTransform.test_transformer` instead of falling back to unmodified PII.
+- Fail closed to the registered `redact` transformer in `Transform._apply_transformation` when any transformer fails (`success=False`) or raises an exception.
+
 ## [0.2.0] - 2026-12-12
 
 ### Changed

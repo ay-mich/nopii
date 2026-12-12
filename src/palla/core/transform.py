@@ -122,9 +122,10 @@ class Transform:
             cell_map.setdefault((f.row_index, f.column), []).append(f)
 
         for (row_idx, column), cell_findings in cell_map.items():
-            cell_text = str(
-                df_transform.iloc[row_idx, df_transform.columns.get_loc(column)]
-            )
+            col_idx = df_transform.columns.get_loc(column)
+            cell_text = str(df_transform.iloc[row_idx, col_idx])
+            modified = False
+            has_nullified = False
             # Sort by start position descending
             for finding in sorted(cell_findings, key=lambda x: x.span[0], reverse=True):
                 if self.policy.is_allowed(dataset_name, finding.type):
@@ -135,12 +136,13 @@ class Transform:
                 transformed_value = self._apply_transformation(
                     finding.value, action, finding.type
                 )
+                if transformed_value is None:
+                    has_nullified = True
 
-                start, end = finding.span
-                if 0 <= start <= end <= len(cell_text):
-                    cell_text = cell_text[:start] + transformed_value + cell_text[end:]
-                else:
-                    cell_text = cell_text.replace(finding.value, transformed_value, 1)
+                cell_text = self._replace_span(
+                    cell_text, finding.span, finding.value, transformed_value
+                )
+                modified = True
 
                 finding.transformed_value = transformed_value
                 finding.action_taken = action
@@ -150,7 +152,11 @@ class Transform:
                 if len(samples[action]) < self.policy.reporting["store_samples"]:
                     samples[action].append(f"{finding.value} → {transformed_value}")
 
-            df_transform.iloc[row_idx, df_transform.columns.get_loc(column)] = cell_text
+            if modified:
+                if has_nullified and cell_text == "":
+                    df_transform.iloc[row_idx, col_idx] = None
+                else:
+                    df_transform.iloc[row_idx, col_idx] = cell_text
 
         # Create audit report
         audit_report = self._create_audit_report(
@@ -174,20 +180,47 @@ class Transform:
         # Use default action
         return self.policy.default_action
 
-    def _apply_transformation(self, value: str, action: str, pii_type: str) -> str:
-        """Apply transformation using registry and return the transformed string."""
+    def _apply_transformation(
+        self, value: str, action: str, pii_type: str
+    ) -> Optional[str]:
+        """Apply transformation using registry and fail closed on errors."""
         options = self._get_transformation_options(action, pii_type)
-        result = self.transform_registry.transform(value, pii_type, action, options)
-        if not result.success or result.transformed_value is None:
-            fallback = self.transform_registry.transform(
-                value, pii_type, "transform", options
+        try:
+            result = self.transform_registry.transform(value, pii_type, action, options)
+        except Exception as exc:
+            logging.warning(
+                "palla.transform: transformer '%s' raised %s; failing closed to redact",
+                action,
+                exc,
             )
-            return (
-                fallback.transformed_value
-                if fallback.transformed_value is not None
-                else value
+            result = None
+
+        if result is not None and result.success:
+            return result.transformed_value
+
+        # Fail closed via the registered "redact" transformer rather than raw value.
+        try:
+            fallback = self.transform_registry.transform(value, pii_type, "redact", {})
+            if fallback.success and fallback.transformed_value is not None:
+                return fallback.transformed_value
+        except Exception as exc:
+            logging.warning(
+                "palla.transform: fallback 'redact' transformer raised %s",
+                exc,
             )
-        return result.transformed_value
+
+        return "[transformed]"
+
+    @staticmethod
+    def _replace_span(
+        text: str, span: tuple[int, int], original: str, replacement: Optional[str]
+    ) -> str:
+        """Replace a span (or first substring match) in text, treating None as empty."""
+        rep = "" if replacement is None else replacement
+        start, end = span
+        if 0 <= start <= end <= len(text):
+            return text[:start] + rep + text[end:]
+        return text.replace(original, rep, 1)
 
     def _get_transformation_options(self, action: str, pii_type: str) -> Dict[str, Any]:
         """Get transformation options from policy rules."""
@@ -300,9 +333,8 @@ class Transform:
             )
 
             # Replace in text
-            start, end = finding.span
-            transform_text = (
-                transform_text[:start] + transformed_value + transform_text[end:]
+            transform_text = self._replace_span(
+                transform_text, finding.span, finding.value, transformed_value
             )
 
             # Update finding
@@ -331,22 +363,33 @@ class Transform:
 
         transform_data = data.copy()
 
+        key_map: Dict[str, List[Finding]] = {}
         for finding in findings:
             if finding.column in transform_data:
+                key_map.setdefault(finding.column, []).append(finding)
+
+        for key, key_findings in key_map.items():
+            value_text = str(transform_data[key])
+            has_nullified = False
+            for finding in sorted(key_findings, key=lambda x: x.span[0], reverse=True):
                 action = self._get_action_for_finding(finding)
                 transformed_value = self._apply_transformation(
                     finding.value, action, finding.type
                 )
+                if transformed_value is None:
+                    has_nullified = True
 
-                # Replace in dictionary value
-                original_value = str(transform_data[finding.column])
-                transform_data[finding.column] = original_value.replace(
-                    finding.value, transformed_value, 1
+                value_text = self._replace_span(
+                    value_text, finding.span, finding.value, transformed_value
                 )
 
-                # Update finding
                 finding.transformed_value = transformed_value
                 finding.action_taken = action
+
+            if has_nullified and value_text == "":
+                transform_data[key] = None
+            else:
+                transform_data[key] = value_text
 
         return transform_data, findings
 
@@ -376,8 +419,9 @@ class Transform:
                 continue
             action = self._get_action_for_finding(f)
             transformed_value = self._apply_transformation(f.value, action, f.type)
-            s, e = f.span
-            transform_text = transform_text[:s] + transformed_value + transform_text[e:]
+            transform_text = self._replace_span(
+                transform_text, f.span, f.value, transformed_value
+            )
             f.transformed_value = transformed_value
             f.action_taken = action
             if action not in samples:
